@@ -600,5 +600,47 @@
     "url": "https://al-anon.org/al-anon-meetings/find-an-al-anon-meeting/",
     "updated": "2026-11-27",
     "notes": "Doors open at 6:45. Park in front and walk down the hallway to the back room (AA meets in the front)."
+  },
+  {
+    "id": "cr-cityfirst",
+    "fellowship": "CR",
+    "name": "Celebrate Recovery at City First Church",
+    "day": 2,
+    "time": "18:00",
+    "end_time": "20:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "O",
+      "BA"
+    ],
+    "location": "City First Church (Sanctuary)",
+    "formatted_address": "830 Madison St, Eugene, OR 97402",
+    "latitude": 44.0506318,
+    "longitude": -123.1037631,
+    "phone": "(541) 484-1814",
+    "notes": "Christ-centered 12-step program for hurts, habits and hang-ups, held with Awakening Church. A meal is served first, then worship, a lesson or testimony, and men's and women's small groups. Child care for ages 6 months to 12 years. No sign-up needed.",
+    "url": "https://wearecityfirst.org/celebrate-recovery",
+    "updated": "2026-11-29"
+  },
+  {
+    "id": "cr-ekklesia",
+    "fellowship": "CR",
+    "name": "Celebrate Recovery at Ekklesia Eugene",
+    "day": 1,
+    "time": "18:30",
+    "end_time": "20:30",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "O"
+    ],
+    "location": "Ekklesia Eugene",
+    "formatted_address": "2897 Chad Dr, Eugene, OR 97408",
+    "latitude": 44.0900749,
+    "longitude": -123.0601308,
+    "notes": "Christ-centered 12-step program for hurts, habits and hang-ups. Free dinner at 5:30 PM, large group at 6:30, small groups at 7:30.",
+    "url": "https://celebraterecovery.community/",
+    "updated": "2026-11-29"
   }
 ]
