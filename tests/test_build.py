@@ -58,6 +58,17 @@ class BuildTest(unittest.TestCase):
         self.assertIsNone(build.safe({"name": "RD Spokane", "types": ["RD", "O"]}, brn))
         self.assertIsNotNone(build.safe({"name": "Heart of Recovery", "types": ["HOR", "EN"]}, brn))
 
+    def test_na_meetings_go_into_one_degree_map_squares(self):
+        rows = [{"id_bigint": "1", "meeting_name": "Clean Today", "latitude": "44.05", "longitude": "-123.09",
+                 "root_server_uri": "https://bmlt.example.org/main_server", "admin_notes": "x", "contact_phone_1": "555"},
+                {"id_bigint": "2", "meeting_name": "Online", "latitude": "0", "longitude": "0"},
+                {"id_bigint": "3", "meeting_name": "Sydney", "latitude": "-33.87", "longitude": "151.21"}]
+        squares = build.na_squares(rows)
+        self.assertEqual(sorted(squares), ["-34_151", "44_-124"])
+        self.assertEqual(squares["44_-124"], [{"id_bigint": "1", "meeting_name": "Clean Today", "latitude": "44.05",
+                                               "longitude": "-123.09",
+                                               "root_server_uri": "https://bmlt.example.org/main_server"}])
+
     def test_restricted_lists_need_a_key(self):
         evi = {"id": "aa-eviaa", "kind": "TSML", "url": "https://www.eviaa.org/wp-admin/admin-ajax.php?action=meetings",
                "restricted": True}

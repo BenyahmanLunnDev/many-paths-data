@@ -9,6 +9,8 @@ and writes a static site that GitHub Pages serves:
     v1/curated_meetings.json    hand-entered groups (Restored Connections, ...)
     v1/helplines.json, v1/aa_helplines.json
     v1/sources.json, v1/places.json  what the web version reads to pick lists and find towns
+    v1/na/index.json, v1/na/<lat>_<lng>.json  NA meetings in one-degree map squares, from the
+                                BMLT aggregator's daily export (the apps load the squares near them)
     index.html                  a readable status page
 
 Restricted lists are never fetched unless the group gave this project a sharing key,
@@ -20,7 +22,9 @@ falls back to the copy published yesterday, so a site being down never empties t
 import argparse
 import concurrent.futures as cf
 import datetime as dt
+import gzip
 import hashlib
+import math
 import html
 import json
 import os
@@ -70,6 +74,12 @@ def get_json(url, timeout=90):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json, */*"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode("utf-8", "replace"))
+
+
+def get_bytes(url, timeout=120):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
 
 
 def get_text(url, timeout=90):
@@ -309,6 +319,70 @@ def changed_note(pages):
 
 previous_manifest = {}
 
+# The BMLT aggregator's terms ask apps that aren't run by NA to take meetings from its daily
+# export (a static file on a CDN), not from its live search: https://cdn.aws.bmlt.app/aggregator/tos.html
+NA_EXPORT = "https://cdn.aws.bmlt.app/aggregator/"
+NA_FIELDS = BMLT_FIELDS.split(",") + ["root_server_uri"]  # the server makes each meeting's key unique
+
+
+def na_square(m):
+    """The one-degree map square a meeting is in, as "lat_lng" (south-west corner), or None."""
+    try:
+        lat, lng = float(m.get("latitude")), float(m.get("longitude"))
+    except (TypeError, ValueError):
+        return None
+    if not (lat or lng) or abs(lat) > 90 or abs(lng) > 180:
+        return None
+    return f"{math.floor(lat)}_{math.floor(lng)}"
+
+
+def na_squares(rows):
+    """Every NA meeting with a place, trimmed to what the apps read, grouped by map square."""
+    squares = {}
+    for m in rows:
+        key = na_square(m)
+        if key:
+            squares.setdefault(key, []).append({k: m[k] for k in NA_FIELDS if m.get(k) not in (None, "")})
+    return squares
+
+
+def build_na(out):
+    """NA meetings everywhere, from the aggregator's daily export, written as map squares the apps
+    load near them (same fields as the live search, so the apps read them unchanged). If the
+    export can't be read today, yesterday's squares are published again."""
+    old = previous_manifest.get("sources", {}).get("na", {})
+    try:
+        export = get_json(NA_EXPORT + "manifest.json")
+        rows = [json.loads(line) for line in gzip.decompress(get_bytes(NA_EXPORT + "meetings.ndjson.gz")).splitlines()
+                if line.strip()]
+        if len(rows) < export.get("meetings", 0) * 0.9:
+            raise ValueError(f"only {len(rows)} of {export.get('meetings')} meetings in the export")
+        squares = na_squares(rows)
+        count = sum(len(v) for v in squares.values())
+        if old.get("count") and count < old["count"] / 2:
+            raise ValueError(f"only {count} meetings, down from {old['count']}")
+        status = {"status": "ok", "count": count, "fetchedAt": now(), "exportGeneratedAt": export.get("generated_at")}
+    except Exception as e:  # noqa: BLE001 - keep yesterday's squares
+        error = f"HTTP {e.code}" if isinstance(e, urllib.error.HTTPError) else (str(e)[:120] or type(e).__name__)
+        try:
+            index = get_json(PAGES + "v1/na/index.json", timeout=60)
+            with cf.ThreadPoolExecutor(6) as pool:
+                got = pool.map(lambda k: (k, get_json(PAGES + f"v1/na/{k}.json", timeout=60)), index["squares"])
+                squares = dict(got)
+            status = {"status": "previous", "count": sum(len(v) for v in squares.values()),
+                      "fetchedAt": old.get("fetchedAt"), "exportGeneratedAt": index.get("export"), "error": error}
+        except Exception:  # noqa: BLE001
+            return {"status": "failed", "error": error}
+    (out / "v1/na").mkdir(parents=True, exist_ok=True)
+    for key, meetings in squares.items():
+        (out / f"v1/na/{key}.json").write_text(json.dumps(meetings, ensure_ascii=False, separators=(",", ":")),
+                                               encoding="utf-8")
+    index = {"generatedAt": status.get("fetchedAt"), "export": status.get("exportGeneratedAt"), "size": 1,
+             "source": "BMLT aggregator daily export, " + NA_EXPORT,
+             "squares": {k: len(v) for k, v in sorted(squares.items())}}
+    (out / "v1/na/index.json").write_text(json.dumps(index, separators=(",", ":")), encoding="utf-8")
+    return status
+
 
 def write_index(path, manifest, sources):
     rows = []
@@ -402,6 +476,9 @@ def main():
                     json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (out / "v1/geocode-cache.json").write_text(json.dumps(cache, separators=(",", ":")), encoding="utf-8")
     sources = sources + extras  # so the status page names them
+
+    if not args.only or "na" in only:
+        statuses["na"] = build_na(out)
 
     # Hand-maintained files ride along so they can be updated without an app release.
     curated = json.loads((ROOT / "sources/curated_meetings.json").read_text(encoding="utf-8"))

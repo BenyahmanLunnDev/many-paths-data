@@ -6,7 +6,9 @@
     "kind": "BMLT_NEARBY",
     "url": "https://aggregator.bmltenabled.org/main_server/",
     "website": "https://www.na.org/meetingsearch/",
-    "area": "Every NA area that publishes to the shared NA meeting database"
+    "area": "Every NA area that publishes to the shared NA meeting database",
+    "squares": "na/index.json",
+    "note": "Copied once a day from the BMLT aggregator's daily export, which gathers every NA area's own meeting list. Each meeting belongs to the NA area that publishes it."
   },
   {
     "id": "na-online",
