@@ -741,5 +741,1037 @@
     "notes": "Free, peer-led online group for adults (18+) who have experienced symptoms of a mental health condition. Hosted by NAMI Lane County. A one-time registration is needed first (link on their calendar page), and the door closes 15 minutes after the start.",
     "url": "https://namilane.org/event/nami-connection-1st-wednesdays-online-2-2/",
     "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-clackamas-transition",
+    "fellowship": "DDA",
+    "name": "Dual Diagnosis Anonymous",
+    "day": 2,
+    "time": "12:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "Clackamas County Transition Center",
+    "formatted_address": "2219 Kaen Rd, Oregon City, OR 97045",
+    "latitude": 45.330793,
+    "longitude": -122.599544,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-4d-clackamas",
+    "fellowship": "DDA",
+    "name": "Dual Diagnosis Anonymous",
+    "day": 3,
+    "time": "16:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "4D Clackamas",
+    "formatted_address": "11690 SE 82nd Ave, Happy Valley, OR 97086",
+    "latitude": 45.438423,
+    "longitude": -122.578959,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-folktime",
+    "fellowship": "DDA",
+    "name": "Dual Diagnosis Anonymous",
+    "day": 2,
+    "time": "13:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "FolkTime Connection Center (the Pink Church)",
+    "formatted_address": "710 6th St, Oregon City, OR 97045",
+    "latitude": 45.355064,
+    "longitude": -122.604857,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. During construction, enter on 6th Street and check in with FolkTime staff for the room.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-sandy-clinic",
+    "fellowship": "DDA",
+    "name": "Dual Diagnosis Anonymous",
+    "day": 5,
+    "time": "16:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "Sandy Clinic",
+    "formatted_address": "39740 Pleasant St, Sandy, OR 97055",
+    "latitude": 45.397354,
+    "longitude": -122.254618,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Check in at the front desk for a visitor tag.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-open-door-astoria",
+    "fellowship": "DDA",
+    "name": "Dual Diagnosis Anonymous",
+    "day": 3,
+    "time": "12:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "Open Door",
+    "formatted_address": "316 W Marine Dr, Astoria, OR 97103",
+    "latitude": 46.188271,
+    "longitude": -123.851456,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-clatsop-bh-astoria",
+    "fellowship": "DDA",
+    "name": "Dual Diagnosis Anonymous",
+    "day": 3,
+    "time": "14:30",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "Clatsop Behavioral Health",
+    "formatted_address": "115 W Bond St, Astoria, OR 97103",
+    "latitude": 46.189896,
+    "longitude": -123.845503,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-helping-hands-seaside",
+    "fellowship": "DDA",
+    "name": "Dual Diagnosis Anonymous",
+    "day": 5,
+    "time": "18:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "Helping Hands",
+    "formatted_address": "1530 S Roosevelt Dr, Seaside, OR 97138",
+    "latitude": 45.984381,
+    "longitude": -123.924938,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-jordan-book-study",
+    "fellowship": "DDA",
+    "name": "Jordan Center DDA Book Study",
+    "day": 0,
+    "time": "14:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "Jordan Center",
+    "formatted_address": "297 S 1st St, St Helens, OR 97051",
+    "latitude": 45.862143,
+    "longitude": -122.797728,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-jordan-women",
+    "fellowship": "DDA",
+    "name": "Jordan Center DDA Women's Meeting",
+    "day": 4,
+    "time": "19:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD",
+      "W"
+    ],
+    "location": "Jordan Center",
+    "formatted_address": "297 S 1st St, St Helens, OR 97051",
+    "latitude": 45.862143,
+    "longitude": -122.797728,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-late-night-st-helens",
+    "fellowship": "DDA",
+    "name": "Late Night DDA",
+    "day": 1,
+    "time": "20:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "Jordan Center",
+    "formatted_address": "297 S 1st St, St Helens, OR 97051",
+    "latitude": 45.862143,
+    "longitude": -122.797728,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. 18 and older only.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-candlestick-st-helens",
+    "fellowship": "DDA",
+    "name": "Candlestick DDA",
+    "day": 1,
+    "time": "19:30",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "formatted_address": "220 1st St, St Helens, OR 97051",
+    "latitude": 45.863614,
+    "longitude": -122.798159,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-movie-night-st-helens",
+    "fellowship": "DDA",
+    "name": "DDA Movie Night Fellowship",
+    "day": 5,
+    "time": "19:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "Jordan Center",
+    "formatted_address": "297 S 1st St, St Helens, OR 97051",
+    "latitude": 45.862143,
+    "longitude": -122.797728,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-options-hub-grants-pass",
+    "fellowship": "DDA",
+    "name": "Dual Diagnosis Anonymous",
+    "day": 5,
+    "time": "10:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "Options HUB",
+    "formatted_address": "404 SW 5th St, Grants Pass, OR 97526",
+    "latitude": 42.437853,
+    "longitude": -123.329323,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-second-chance-albany",
+    "fellowship": "DDA",
+    "name": "Dual Diagnosis Anonymous",
+    "day": 4,
+    "time": "18:30",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "Second Chance Shelter",
+    "formatted_address": "1100 Jackson St SE, Albany, OR 97321",
+    "latitude": 44.629862,
+    "longitude": -123.098116,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-shamrock-ontario",
+    "fellowship": "DDA",
+    "name": "Dual Diagnosis Anonymous",
+    "day": 3,
+    "time": "19:00",
+    "timezone": "America/Boise",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "Shamrock Building",
+    "formatted_address": "225 SW 1st St, Ontario, OR 97914",
+    "latitude": 44.024832,
+    "longitude": -116.96497,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-shamrock-step-study",
+    "fellowship": "DDA",
+    "name": "DDA Step Study",
+    "day": 2,
+    "time": "19:00",
+    "timezone": "America/Boise",
+    "attendance_option": "in_person",
+    "types": [
+      "DD",
+      "ST"
+    ],
+    "location": "Shamrock Building",
+    "formatted_address": "225 SW 1st St, Ontario, OR 97914",
+    "latitude": 44.024832,
+    "longitude": -116.96497,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-shamrock-women",
+    "fellowship": "DDA",
+    "name": "DDA Women's Meeting",
+    "day": 0,
+    "time": "13:00",
+    "timezone": "America/Boise",
+    "attendance_option": "in_person",
+    "types": [
+      "DD",
+      "W"
+    ],
+    "location": "Shamrock Building",
+    "formatted_address": "225 SW 1st St, Ontario, OR 97914",
+    "latitude": 44.024832,
+    "longitude": -116.96497,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-rocc-salem",
+    "fellowship": "DDA",
+    "name": "Dual Diagnosis Anonymous",
+    "day": 3,
+    "time": "12:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "ROCC",
+    "formatted_address": "1190 Broadway St NE, Salem, OR 97301",
+    "latitude": 44.950928,
+    "longitude": -123.031439,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-new-narrative",
+    "fellowship": "DDA",
+    "name": "Dual Diagnosis Anonymous",
+    "day": 1,
+    "time": "11:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "New Narrative",
+    "formatted_address": "1952 SE 122nd Ave, Portland, OR 97233",
+    "latitude": 45.508988,
+    "longitude": -122.5376,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-club-hope-gresham",
+    "fellowship": "DDA",
+    "name": "Dual Diagnosis Anonymous",
+    "day": 2,
+    "time": "17:30",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "Club Hope",
+    "formatted_address": "100 SE Cleveland Ave, Gresham, OR 97030",
+    "latitude": 45.497296,
+    "longitude": -122.421021,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-garlington",
+    "fellowship": "DDA",
+    "name": "Dual Diagnosis Anonymous",
+    "day": 5,
+    "time": "11:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "Garlington Wellness Center",
+    "formatted_address": "3034 NE Martin Luther King Jr Blvd, Portland, OR 97212",
+    "latitude": 45.545251,
+    "longitude": -122.66153,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-alano-portland",
+    "fellowship": "DDA",
+    "name": "Dual Diagnosis Anonymous",
+    "day": 4,
+    "time": "14:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "Alano Club of Portland",
+    "formatted_address": "909 NW 24th Ave, Portland, OR 97210",
+    "latitude": 45.529144,
+    "longitude": -122.700697,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-true-colors",
+    "fellowship": "DDA",
+    "name": "Dual Diagnosis Anonymous",
+    "day": 5,
+    "time": "15:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "True Colors Recovery",
+    "formatted_address": "3807 NE Martin Luther King Jr Blvd, Portland, OR 97212",
+    "latitude": 45.550204,
+    "longitude": -122.661655,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-8x8-portland",
+    "fellowship": "DDA",
+    "name": "DDA at the 8x8",
+    "day": 2,
+    "time": "14:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "The 8x8",
+    "formatted_address": "8 NW 8th Ave, Portland, OR 97209",
+    "latitude": 45.523119,
+    "longitude": -122.67837,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-serenity-club-tillamook",
+    "fellowship": "DDA",
+    "name": "Dual Diagnosis Anonymous",
+    "day": 2,
+    "time": "12:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "Serenity Club",
+    "formatted_address": "5012 3rd St, Tillamook, OR 97141",
+    "latitude": 45.457601,
+    "longitude": -123.803476,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-tillamook-library",
+    "fellowship": "DDA",
+    "name": "Dual Diagnosis Anonymous",
+    "day": 1,
+    "time": "16:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "Tillamook County Library",
+    "formatted_address": "1716 3rd St, Tillamook, OR 97141",
+    "latitude": 45.456368,
+    "longitude": -123.846867,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-tillamook-care",
+    "fellowship": "DDA",
+    "name": "Dual Diagnosis Anonymous",
+    "day": 5,
+    "time": "12:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "Tillamook CARE",
+    "formatted_address": "2310 1st St, Tillamook, OR 97141",
+    "latitude": 45.457302,
+    "longitude": -123.840796,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Unit 2.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-pendleton",
+    "fellowship": "DDA",
+    "name": "Pendleton DDA",
+    "day": 4,
+    "time": "17:30",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "White Sheep",
+    "formatted_address": "311 SE Dorion Ave, Pendleton, OR 97801",
+    "latitude": 45.672617,
+    "longitude": -118.783914,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-nami-washington-county",
+    "fellowship": "DDA",
+    "name": "Dual Diagnosis Anonymous",
+    "day": 2,
+    "time": "18:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "NAMI Washington County",
+    "formatted_address": "18680 SW Shaw St, Beaverton, OR 97078",
+    "latitude": 45.493635,
+    "longitude": -122.869312,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-4d-hillsboro",
+    "fellowship": "DDA",
+    "name": "DDA \"New Energy\"",
+    "day": 3,
+    "time": "16:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "4D Hillsboro",
+    "formatted_address": "362 SW Oak St, Hillsboro, OR 97123",
+    "latitude": 45.518813,
+    "longitude": -122.99381,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-peer-company-hillsboro",
+    "fellowship": "DDA",
+    "name": "Dual Diagnosis Anonymous",
+    "day": 3,
+    "time": "18:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "Peer Company",
+    "formatted_address": "5193 NE Elam Young Pkwy, Hillsboro, OR 97124",
+    "latitude": 45.531353,
+    "longitude": -122.931768,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Suite D.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-comfort-zone-tigard",
+    "fellowship": "DDA",
+    "name": "Dual Diagnosis Anonymous",
+    "day": 5,
+    "time": "14:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "Comfort Zone",
+    "formatted_address": "10130 SW Nimbus Ave, Tigard, OR 97223",
+    "latitude": 45.446937,
+    "longitude": -122.78921,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Suite D2.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-first-baptist-mcminnville-wed",
+    "fellowship": "DDA",
+    "name": "Dual Diagnosis Anonymous",
+    "day": 3,
+    "time": "17:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "First Baptist Church",
+    "formatted_address": "125 SE Cowls St, McMinnville, OR 97128",
+    "latitude": 45.208398,
+    "longitude": -123.196876,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-first-baptist-mcminnville-thu",
+    "fellowship": "DDA",
+    "name": "Dual Diagnosis Anonymous",
+    "day": 4,
+    "time": "15:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "First Baptist Church",
+    "formatted_address": "125 SE Cowls St, McMinnville, OR 97128",
+    "latitude": 45.208398,
+    "longitude": -123.196876,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-online-or-sun-am",
+    "fellowship": "DDA",
+    "name": "DDA Online (Oregon)",
+    "day": 0,
+    "time": "10:00",
+    "end_time": "11:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "online",
+    "types": [
+      "DD"
+    ],
+    "conference_url": "https://us02web.zoom.us/j/84935395086",
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Hosted by DDA of Oregon. Zoom meeting ID 849 3539 5086, no passcode.",
+    "url": "https://ddainc.org/online-dda-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-online-or-sun-pm",
+    "fellowship": "DDA",
+    "name": "DDA Online (Oregon)",
+    "day": 0,
+    "time": "17:00",
+    "end_time": "18:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "online",
+    "types": [
+      "DD"
+    ],
+    "conference_url": "https://us02web.zoom.us/j/84935395086",
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Hosted by DDA of Oregon. Zoom meeting ID 849 3539 5086, no passcode.",
+    "url": "https://ddainc.org/online-dda-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-online-or-mon-am",
+    "fellowship": "DDA",
+    "name": "DDA Online (Oregon)",
+    "day": 1,
+    "time": "10:00",
+    "end_time": "11:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "online",
+    "types": [
+      "DD"
+    ],
+    "conference_url": "https://us02web.zoom.us/j/84935395086",
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Hosted by DDA of Oregon. Zoom meeting ID 849 3539 5086, no passcode.",
+    "url": "https://ddainc.org/online-dda-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-online-or-mon-pm",
+    "fellowship": "DDA",
+    "name": "DDA Online (Oregon)",
+    "day": 1,
+    "time": "17:00",
+    "end_time": "18:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "online",
+    "types": [
+      "DD"
+    ],
+    "conference_url": "https://us02web.zoom.us/j/84935395086",
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Hosted by DDA of Oregon. Zoom meeting ID 849 3539 5086, no passcode.",
+    "url": "https://ddainc.org/online-dda-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-online-or-tue-am",
+    "fellowship": "DDA",
+    "name": "DDA Online (Oregon)",
+    "day": 2,
+    "time": "10:00",
+    "end_time": "11:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "online",
+    "types": [
+      "DD"
+    ],
+    "conference_url": "https://us02web.zoom.us/j/84935395086",
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Hosted by DDA of Oregon. Zoom meeting ID 849 3539 5086, no passcode.",
+    "url": "https://ddainc.org/online-dda-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-online-or-tue-pm",
+    "fellowship": "DDA",
+    "name": "DDA Online (Oregon)",
+    "day": 2,
+    "time": "17:00",
+    "end_time": "18:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "online",
+    "types": [
+      "DD"
+    ],
+    "conference_url": "https://us02web.zoom.us/j/84935395086",
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Hosted by DDA of Oregon. Zoom meeting ID 849 3539 5086, no passcode.",
+    "url": "https://ddainc.org/online-dda-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-online-or-wed-am",
+    "fellowship": "DDA",
+    "name": "DDA Online (Oregon)",
+    "day": 3,
+    "time": "10:00",
+    "end_time": "11:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "online",
+    "types": [
+      "DD"
+    ],
+    "conference_url": "https://us02web.zoom.us/j/84935395086",
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Hosted by DDA of Oregon. Zoom meeting ID 849 3539 5086, no passcode.",
+    "url": "https://ddainc.org/online-dda-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-online-or-wed-pm",
+    "fellowship": "DDA",
+    "name": "DDA Online (Oregon)",
+    "day": 3,
+    "time": "17:00",
+    "end_time": "18:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "online",
+    "types": [
+      "DD"
+    ],
+    "conference_url": "https://us02web.zoom.us/j/84935395086",
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Hosted by DDA of Oregon. Zoom meeting ID 849 3539 5086, no passcode.",
+    "url": "https://ddainc.org/online-dda-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-online-or-thu-am",
+    "fellowship": "DDA",
+    "name": "DDA Online Book Study",
+    "day": 4,
+    "time": "10:00",
+    "end_time": "11:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "online",
+    "types": [
+      "DD"
+    ],
+    "conference_url": "https://us02web.zoom.us/j/84935395086",
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Hosted by DDA of Oregon. Zoom meeting ID 849 3539 5086, no passcode.",
+    "url": "https://ddainc.org/online-dda-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-online-or-thu-pm",
+    "fellowship": "DDA",
+    "name": "DDA Online (Oregon)",
+    "day": 4,
+    "time": "17:00",
+    "end_time": "18:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "online",
+    "types": [
+      "DD"
+    ],
+    "conference_url": "https://us02web.zoom.us/j/84935395086",
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Hosted by DDA of Oregon. Zoom meeting ID 849 3539 5086, no passcode.",
+    "url": "https://ddainc.org/online-dda-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-online-or-fri-am",
+    "fellowship": "DDA",
+    "name": "DDA Online (Oregon)",
+    "day": 5,
+    "time": "10:00",
+    "end_time": "11:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "online",
+    "types": [
+      "DD"
+    ],
+    "conference_url": "https://us02web.zoom.us/j/84935395086",
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Hosted by DDA of Oregon. Zoom meeting ID 849 3539 5086, no passcode.",
+    "url": "https://ddainc.org/online-dda-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-online-or-fri-pm",
+    "fellowship": "DDA",
+    "name": "DDA Online (Oregon)",
+    "day": 5,
+    "time": "17:00",
+    "end_time": "18:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "online",
+    "types": [
+      "DD"
+    ],
+    "conference_url": "https://us02web.zoom.us/j/84935395086",
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Hosted by DDA of Oregon. Zoom meeting ID 849 3539 5086, no passcode.",
+    "url": "https://ddainc.org/online-dda-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-online-or-sat-am",
+    "fellowship": "DDA",
+    "name": "DDA Online (Oregon)",
+    "day": 6,
+    "time": "10:00",
+    "end_time": "11:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "online",
+    "types": [
+      "DD"
+    ],
+    "conference_url": "https://us02web.zoom.us/j/84935395086",
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Hosted by DDA of Oregon. Zoom meeting ID 849 3539 5086, no passcode.",
+    "url": "https://ddainc.org/online-dda-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-online-or-sat-pm",
+    "fellowship": "DDA",
+    "name": "DDA Online (Oregon)",
+    "day": 6,
+    "time": "17:00",
+    "end_time": "18:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "online",
+    "types": [
+      "DD"
+    ],
+    "conference_url": "https://us02web.zoom.us/j/84935395086",
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Hosted by DDA of Oregon. Zoom meeting ID 849 3539 5086, no passcode.",
+    "url": "https://ddainc.org/online-dda-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-online-or-thu-women",
+    "fellowship": "DDA",
+    "name": "DDA Online Women's Meeting",
+    "day": 4,
+    "time": "12:00",
+    "end_time": "13:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "online",
+    "types": [
+      "DD",
+      "W"
+    ],
+    "conference_url": "https://us02web.zoom.us/j/84935395086",
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Hosted by DDA of Oregon. Zoom meeting ID 849 3539 5086, no passcode.",
+    "url": "https://ddainc.org/online-dda-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-online-nc-sun",
+    "fellowship": "DDA",
+    "name": "DDA North Carolina (online)",
+    "day": 0,
+    "time": "17:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "online",
+    "types": [
+      "DD"
+    ],
+    "conference_url": "https://us06web.zoom.us/j/84624074949?pwd=cENleUdrMzNvQ00zNThBSFFZZXlCdz09",
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Hosted by DDA North Carolina (ddanc.org); listed on DDA of Oregon's online meetings page.",
+    "url": "https://ddainc.org/online-dda-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-online-nc-mon",
+    "fellowship": "DDA",
+    "name": "DDA North Carolina (online)",
+    "day": 1,
+    "time": "17:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "online",
+    "types": [
+      "DD"
+    ],
+    "conference_url": "https://us06web.zoom.us/j/84624074949?pwd=cENleUdrMzNvQ00zNThBSFFZZXlCdz09",
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Hosted by DDA North Carolina (ddanc.org); listed on DDA of Oregon's online meetings page.",
+    "url": "https://ddainc.org/online-dda-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-online-nc-tue",
+    "fellowship": "DDA",
+    "name": "DDA North Carolina (online)",
+    "day": 2,
+    "time": "17:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "online",
+    "types": [
+      "DD"
+    ],
+    "conference_url": "https://us06web.zoom.us/j/84624074949?pwd=cENleUdrMzNvQ00zNThBSFFZZXlCdz09",
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Hosted by DDA North Carolina (ddanc.org); listed on DDA of Oregon's online meetings page.",
+    "url": "https://ddainc.org/online-dda-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-online-nc-wed",
+    "fellowship": "DDA",
+    "name": "DDA North Carolina (online)",
+    "day": 3,
+    "time": "17:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "online",
+    "types": [
+      "DD"
+    ],
+    "conference_url": "https://us06web.zoom.us/j/84624074949?pwd=cENleUdrMzNvQ00zNThBSFFZZXlCdz09",
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Hosted by DDA North Carolina (ddanc.org); listed on DDA of Oregon's online meetings page.",
+    "url": "https://ddainc.org/online-dda-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-online-nc-thu",
+    "fellowship": "DDA",
+    "name": "DDA North Carolina (online)",
+    "day": 4,
+    "time": "17:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "online",
+    "types": [
+      "DD"
+    ],
+    "conference_url": "https://us06web.zoom.us/j/84624074949?pwd=cENleUdrMzNvQ00zNThBSFFZZXlCdz09",
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Hosted by DDA North Carolina (ddanc.org); listed on DDA of Oregon's online meetings page.",
+    "url": "https://ddainc.org/online-dda-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-online-nc-fri",
+    "fellowship": "DDA",
+    "name": "DDA North Carolina (online)",
+    "day": 5,
+    "time": "17:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "online",
+    "types": [
+      "DD"
+    ],
+    "conference_url": "https://us06web.zoom.us/j/84624074949?pwd=cENleUdrMzNvQ00zNThBSFFZZXlCdz09",
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Hosted by DDA North Carolina (ddanc.org); listed on DDA of Oregon's online meetings page.",
+    "url": "https://ddainc.org/online-dda-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-online-nc-sat",
+    "fellowship": "DDA",
+    "name": "DDA North Carolina (online)",
+    "day": 6,
+    "time": "17:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "online",
+    "types": [
+      "DD"
+    ],
+    "conference_url": "https://us06web.zoom.us/j/84624074949?pwd=cENleUdrMzNvQ00zNThBSFFZZXlCdz09",
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Hosted by DDA North Carolina (ddanc.org); listed on DDA of Oregon's online meetings page.",
+    "url": "https://ddainc.org/online-dda-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-online-nj-tue",
+    "fellowship": "DDA",
+    "name": "DDA New Jersey (online)",
+    "day": 2,
+    "time": "15:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "online",
+    "types": [
+      "DD"
+    ],
+    "conference_url": "https://us06web.zoom.us/j/86391701942?pwd=4P1lkHaLiuKTnmWibLLK2aXtHUlh7g.1",
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Hosted by DDA New Jersey; listed on DDA of Oregon's online meetings page.",
+    "url": "https://ddainc.org/online-dda-meetings/",
+    "updated": "2026-12-01"
   }
 ]

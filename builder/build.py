@@ -20,9 +20,11 @@ falls back to the copy published yesterday, so a site being down never empties t
 import argparse
 import concurrent.futures as cf
 import datetime as dt
+import hashlib
 import html
 import json
 import os
+import re
 import shutil
 import urllib.error
 import urllib.parse
@@ -212,6 +214,48 @@ def fetch_one(source, keys):
             return sid, None, {"status": "failed", "error": error}
 
 
+def watched_text(page, start, end):
+    """The part of a group's page that lists its meetings, as plain text."""
+    text = extra.page_text(re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", page, flags=re.S))
+    i = text.find(start)
+    j = text.find(end, i + 1) if i >= 0 else -1
+    return text[i:j] if i >= 0 and j >= 0 else None
+
+
+def watch_pages(today=None):
+    """Pages that hand-entered meetings were typed from (sources/watched_pages.json), read once a
+    week. Returns each page's state and the pages that changed since last week: their part
+    listing meetings no longer matches what was typed in, so the hand-entered copy needs a look."""
+    watched = json.loads((ROOT / "sources/watched_pages.json").read_text(encoding="utf-8"))
+    before = previous_manifest.get("watched", {})
+    states, news = {}, []
+    for w in watched:
+        old = before.get(w["id"], {})
+        if not FORCE and old.get("hash") and not due({"refreshDays": 7, "weekday": w.get("weekday")},
+                                                      {"status": "ok", "fetchedAt": old.get("checkedAt")}, today):
+            states[w["id"]] = old
+            continue
+        try:
+            text = watched_text(get_text(w["url"]), w["start"], w["end"])
+        except Exception as e:  # noqa: BLE001 - try again next week
+            states[w["id"]] = {**old, "error": f"HTTP {e.code}" if isinstance(e, urllib.error.HTTPError) else str(e)[:120]}
+            continue
+        # A page whose meeting part can't be found has changed too (a redesign, a move).
+        digest = hashlib.sha256(text.encode("utf-8")).hexdigest()[:16] if text is not None else "not-found"
+        states[w["id"]] = {"hash": digest, "checkedAt": now(), "changed": digest != w["typedFrom"]}
+        if digest != w["typedFrom"] and digest != old.get("hash"):
+            news.append(w)
+    return states, news
+
+
+def changed_note(pages):
+    """The GitHub issue's text when hand-entered groups' pages changed."""
+    return ("These pages were used to type meetings in by hand, and their meeting lists changed this week:\n\n"
+            + "".join(f"- [{w['name']}]({w['url']}): {w['covers']}\n" for w in pages)
+            + "\nCompare each page with sources/curated_meetings.json and update the meetings. Then put the page's "
+              "new hash (status/latest.json, under \"watched\") in sources/watched_pages.json as typedFrom.\n")
+
+
 previous_manifest = {}
 
 
@@ -322,9 +366,14 @@ def main():
     (out / "v1/places.json").write_text(
         json.dumps(places.build(out / "v1/feeds"), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
+    # A changed page gets an issue on GitHub (see the workflow), so its hand-entered meetings are rechecked.
+    watched, news = watch_pages()
+    if news:
+        (ROOT / "changed_pages.md").write_text(changed_note(news), encoding="utf-8")
+
     counts = {k: sum(1 for s in statuses.values() if s["status"] == k) for k in ("ok", "previous", "failed")}
     counts["meetings"] = sum(s.get("count", 0) for s in statuses.values())
-    manifest = {"version": 1, "generatedAt": now(), "counts": counts, "sources": statuses}
+    manifest = {"version": 1, "generatedAt": now(), "counts": counts, "sources": statuses, "watched": watched}
     (out / "v1/manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     write_index(out / "index.html", manifest, sources)
     # Static pages, like the app's privacy policy, are served at the site root.

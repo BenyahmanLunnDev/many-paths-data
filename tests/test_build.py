@@ -27,6 +27,13 @@ class BuildTest(unittest.TestCase):
         self.assertTrue(build.wanted(evi, {"aa-eviaa": "abc"}))
         self.assertTrue(build.request_url(evi, {"aa-eviaa": "abc"}).endswith("action=meetings&key=abc"))
 
+    def test_a_watched_page_is_cut_to_its_meeting_list(self):
+        page = ("<html><script>var n = 123;</script><p>Menu</p><h1>In Person Meetings</h1>"
+                "<p>JESCO &amp; friends &ndash; Wednesdays at 12pm</p><p>Thank You For Visiting</p><p>Users: 425441</p>")
+        self.assertEqual(build.watched_text(page, "In Person Meetings", "Thank You"),
+                         "In Person Meetings JESCO & friends – Wednesdays at 12pm ")
+        self.assertIsNone(build.watched_text(page, "Online Meetings", "Thank You"))
+
     def test_only_feeds_are_fetched(self):
         self.assertFalse(build.wanted({"id": "na", "kind": "BMLT_NEARBY", "url": "https://x"}, {}))
         self.assertFalse(build.wanted({"id": "link", "kind": "LINK"}, {}))

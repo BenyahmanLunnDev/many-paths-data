@@ -1,0 +1,22 @@
+[
+  {
+    "id": "dda-oregon-in-person",
+    "name": "DDA of Oregon: in-person meetings",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "start": "In Person DDA Meetings- Oregon",
+    "end": "Thank You For Visiting",
+    "weekday": 0,
+    "covers": "the in-person dda-* meetings in curated_meetings.json",
+    "typedFrom": "6254f95c94799ade"
+  },
+  {
+    "id": "dda-online",
+    "name": "DDA: online meetings",
+    "url": "https://ddainc.org/online-dda-meetings/",
+    "start": "Online Dual Diagnosis Meetings- Oregon",
+    "end": "Thank You For Visiting",
+    "weekday": 0,
+    "covers": "the dda-online-* meetings in curated_meetings.json",
+    "typedFrom": "d895867848ea5311"
+  }
+]

@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write   # commit the small daily status file (keeps the schedule alive)
+  issues: write     # ask for a recheck when a hand-entered group's page changes
   pages: write
   id-token: write
 
@@ -37,6 +38,11 @@ jobs:
           SOURCE_KEYS: ${{ secrets.SOURCE_KEYS }}
           FORCE: ${{ inputs.force && '--force' || '' }}
         run: python builder/build.py --out site --status status/latest.json $FORCE
+      - name: Ask for a recheck when a hand-entered group's page changed
+        if: hashFiles('changed_pages.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "A group's meeting page changed ($(date -u +%F))" --body-file changed_pages.md
       - name: Record today's status
         run: |
           git config user.name "github-actions[bot]"
