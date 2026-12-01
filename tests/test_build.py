@@ -30,6 +30,7 @@ class BuildTest(unittest.TestCase):
         self.assertIsNone(build.safe({"name": "Waymart Alateen", "types": ["Y"]}, alanon))
         self.assertIsNone(build.safe({"name": "Hope Group", "types": ["Y", "S"]}, alanon))
         self.assertIsNone(build.safe({"name": "Teen Narateen Group", "types": []}, {"fellowship": "OTHER"}))
+        self.assertIsNone(build.safe({"name": "Hope for Teens", "types": ["Y"]}, {"fellowship": "NARANON"}))
         # In AA lists "Y" means young people (adults), which stay; only the "with Alateen" tag goes.
         self.assertEqual(build.safe({"name": "Young & Sober", "types": ["Y", "AL", "O"]}, {"fellowship": "AA"}),
                          {"name": "Young & Sober", "types": ["Y", "O"]})

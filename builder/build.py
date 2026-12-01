@@ -56,6 +56,8 @@ KEEP = {
 # Meetings for young people from family programs (Alateen and the like) are never listed.
 YOUTH_NAME = re.compile(r"\b(?:ala-?teen|nara-?teen|coda-?teen|gam-?a-?teen)s?\b", re.I)
 # Al-Anon asks that online meeting passcodes not be passed around: they stay on Al-Anon's own pages.
+# Family groups (Al-Anon, Nar-Anon) mark their teen meetings "Y" and get the same care.
+FAMILY = {"ALANON", "NARANON"}
 PASSCODE = re.compile(r"\b(?:pass\s*-?\s*code|pass\s*word|pwd)\b\s*(?:is\b)?\s*[:=#-]?\s*[^\s,;|]+", re.I)
 
 BMLT_FIELDS = (
@@ -210,8 +212,8 @@ def safe(record, source):
     types = record.get("types") if isinstance(record.get("types"), list) else []
     if YOUTH_NAME.search(str(record.get("name") or "")):
         return None
-    family = source.get("fellowship") == "ALANON"
-    if family and "Y" in types:  # Al-Anon's code for an Alateen meeting
+    family = source.get("fellowship") in FAMILY
+    if family and "Y" in types:  # Al-Anon's code for Alateen, Nar-Anon's for Narateen
         return None
     if set(types) & set(source.get("excludeTypes", [])):
         return None
