@@ -69,6 +69,13 @@ class BuildTest(unittest.TestCase):
                                                "longitude": "-123.09",
                                                "root_server_uri": "https://bmlt.example.org/main_server"}])
 
+    def test_copied_meetings_keep_their_own_update_date(self):
+        import extra
+        self.assertEqual(extra.sheet_date("2018-03-06 3:08:16"), "2018-03-06")
+        self.assertEqual(extra.sheet_date("3/6/2018"), "2018-03-06")
+        self.assertEqual(extra.sheet_date(""), "")
+        self.assertEqual(extra.sheet_date("soon"), "")
+
     def test_restricted_lists_need_a_key(self):
         evi = {"id": "aa-eviaa", "kind": "TSML", "url": "https://www.eviaa.org/wp-admin/admin-ajax.php?action=meetings",
                "restricted": True}

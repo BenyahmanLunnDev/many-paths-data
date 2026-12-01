@@ -114,5 +114,16 @@
   "timezone": "America/Chicago",
   "area": "New Orleans, LA",
   "refreshDays": 1
+ },
+ {
+  "id": "aa-shreveport-sheet",
+  "name": "Shreveport Central Office (AA)",
+  "type": "sheet",
+  "sheet": "https://docs.google.com/spreadsheets/d/1XMjR3xGdYwOFEBwFPAFlLOq4iSkkx-2kpp_lwcSusPo/export?format=csv",
+  "website": "https://www.aa-shreveport.org/find-a-meeting",
+  "state": "LA",
+  "timezone": "America/Chicago",
+  "area": "Shreveport, Bossier City and Minden, LA",
+  "refreshDays": 1
  }
 ]

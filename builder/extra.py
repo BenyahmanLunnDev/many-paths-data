@@ -298,8 +298,21 @@ HEADERS = {
     "zip": ["postal code", "zip", "zip code"], "types": ["types", "type"], "notes": ["notes"],
     "conference_url": ["conference url", "meeting link", "zoom link"], "conference_url_notes": ["conference url notes"],
     "conference_phone": ["conference phone"], "id": ["id", "slug"], "timezone": ["timezone"], "url": ["url"],
-    "latitude": ["latitude", "lat"], "longitude": ["longitude", "lng", "lon"],
+    "latitude": ["latitude", "lat"], "longitude": ["longitude", "lng", "lon"], "updated": ["updated", "last updated"],
 }
+
+
+def sheet_date(value):
+    """A sheet's own "Updated" date as YYYY-MM-DD ("2018-03-06 3:08:16", "3/6/2018"), or "" when it has none.
+    Copied meetings never get today's date as their update: that would look like the group confirmed them today."""
+    m = re.match(r"\s*(\d{4})-(\d{1,2})-(\d{1,2})", value) or re.match(r"\s*(\d{1,2})/(\d{1,2})/(\d{4})", value)
+    if not m:
+        return ""
+    y, mo, d = (m.group(1), m.group(2), m.group(3)) if len(m.group(1)) == 4 else (m.group(3), m.group(1), m.group(2))
+    try:
+        return dt.date(int(y), int(mo), int(d)).isoformat()
+    except ValueError:
+        return ""
 
 
 def type_list(value):
@@ -329,7 +342,6 @@ def read_sheet(source, fetch_text, cache, ua):
                 col[field] = header.index(n)
                 break
     get = lambda r, f: r[col[f]].strip() if f in col and col[f] < len(r) else ""
-    today = dt.date.today().isoformat()
     meetings, addresses = [], {}
     for n, r in enumerate(rows[header_at + 1:]):
         name, start = get(r, "name"), clock(get(r, "time"))
@@ -355,7 +367,7 @@ def read_sheet(source, fetch_text, cache, ua):
                 "types": type_codes(type_list(get(r, "types"))), "location": get(r, "location"),
                 "notes": get(r, "notes"), "conference_url": link if link.startswith("http") else "",
                 "conference_url_notes": get(r, "conference_url_notes"), "conference_phone": get(r, "conference_phone"),
-                "url": get(r, "url") or source.get("website"), "updated": today,
+                "url": get(r, "url") or source.get("website"), "updated": sheet_date(get(r, "updated")),
             }
             point = coordinate_pair(get(r, "latitude"), get(r, "longitude"))
             if street:

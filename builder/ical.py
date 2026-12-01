@@ -210,7 +210,8 @@ def meetings(text, source, today=None):
             "notes": notes,
             "conference_url": link,
             "url": source.get("website"),
-            "updated": f"{modified[:4]}-{modified[4:6]}-{modified[6:8]}" if modified else today.isoformat(),
+            # The calendar's own last change, never today's date (that would look like a fresh confirmation).
+            "updated": f"{modified[:4]}-{modified[4:6]}-{modified[6:8]}" if modified else None,
             "skip": skip,
             "until": until.isoformat() if until else None,
             "fellowship": source.get("fellowship"),
