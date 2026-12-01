@@ -72,7 +72,7 @@
   },
   {
     "id": "rcpc-dda",
-    "fellowship": "OTHER",
+    "fellowship": "DDA",
     "name": "Dual Diagnosis Anonymous",
     "day": 3,
     "time": "16:00",
@@ -82,14 +82,14 @@
     "types": [
       "DD"
     ],
-    "location": "Restored Connections Peer Center",
-    "formatted_address": "146 E 12th Ave, Eugene, OR 97401",
+    "location": "Restored Connections Peer Center (RCPC Annex)",
+    "formatted_address": "1200 High St #180, Eugene, OR 97401",
     "latitude": 44.0464255,
     "longitude": -123.0884605,
     "phone": "(458) 544-0000",
-    "notes": "Peer support for people living with both mental health conditions and addiction.",
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction. Listed on DDA of Oregon's in-person meeting page.",
     "url": "https://restoredconnections.org/activities-and-events/",
-    "updated": "2026-10-14",
+    "updated": "2026-12-01",
     "skip": [
       "2026-11-11"
     ]
@@ -642,5 +642,104 @@
     "notes": "Christ-centered 12-step program for hurts, habits and hang-ups. Free dinner at 5:30 PM, large group at 6:30, small groups at 7:30.",
     "url": "https://celebraterecovery.community/",
     "updated": "2026-11-29"
+  },
+  {
+    "id": "dda-jesco-wed",
+    "fellowship": "DDA",
+    "name": "Dual Diagnosis Anonymous",
+    "day": 3,
+    "time": "12:00",
+    "end_time": "13:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "JESCO Club",
+    "formatted_address": "340 Blair Blvd, Eugene, OR 97402",
+    "latitude": 44.0562468,
+    "longitude": -123.1100893,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "dda-jesco-sat",
+    "fellowship": "DDA",
+    "name": "Dual Diagnosis Anonymous",
+    "day": 6,
+    "time": "14:00",
+    "end_time": "15:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [
+      "DD"
+    ],
+    "location": "JESCO Club",
+    "formatted_address": "340 Blair Blvd, Eugene, OR 97402",
+    "latitude": 44.0562468,
+    "longitude": -123.1100893,
+    "notes": "Dual Diagnosis Anonymous: peer support for people living with both mental health conditions and addiction.",
+    "url": "https://ddainc.org/in-person-meetings/",
+    "updated": "2026-12-01"
+  },
+  {
+    "id": "nami-lane-family",
+    "fellowship": "NAMI",
+    "name": "NAMI Family Support Group",
+    "day": 4,
+    "time": "19:00",
+    "end_time": "20:30",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [],
+    "location": "NAMI Lane County Resource Center",
+    "formatted_address": "129 9th St, Springfield, OR 97477",
+    "latitude": 44.0464681,
+    "longitude": -123.0138423,
+    "phone": "(541) 343-7688",
+    "notes": "Free, peer-led support group for adults with a loved one who has a mental health condition, led by family members who've been there. Confidential. NAMI Lane County posts closures on its calendar.",
+    "url": "https://namilane.org/calendar/",
+    "updated": "2026-12-01",
+    "skip": [
+      "2026-12-24",
+      "2026-12-31"
+    ]
+  },
+  {
+    "id": "nami-lane-connection",
+    "fellowship": "NAMI",
+    "name": "NAMI Connection Recovery Support Group",
+    "day": 5,
+    "time": "16:00",
+    "end_time": "17:30",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "in_person",
+    "types": [],
+    "location": "NAMI Lane County Resource Center",
+    "formatted_address": "129 9th St, Springfield, OR 97477",
+    "latitude": 44.0464681,
+    "longitude": -123.0138423,
+    "phone": "(541) 343-7688",
+    "notes": "Free, peer-led support group for adults (18+) who have experienced symptoms of a mental health condition, led by people who've been there. Confidential. NAMI Lane County posts closures on its calendar.",
+    "url": "https://namilane.org/calendar/",
+    "updated": "2026-12-01",
+    "skip": [
+      "2026-12-25"
+    ]
+  },
+  {
+    "id": "nami-lane-connection-online",
+    "fellowship": "NAMI",
+    "name": "NAMI Connection Recovery Support Group (online)",
+    "day": 3,
+    "time": "18:30",
+    "end_time": "20:00",
+    "timezone": "America/Los_Angeles",
+    "attendance_option": "online",
+    "types": [],
+    "notes": "Free, peer-led online group for adults (18+) who have experienced symptoms of a mental health condition. Hosted by NAMI Lane County. A one-time registration is needed first (link on their calendar page), and the door closes 15 minutes after the start.",
+    "url": "https://namilane.org/event/nami-connection-1st-wednesdays-online-2-2/",
+    "updated": "2026-12-01"
   }
 ]
