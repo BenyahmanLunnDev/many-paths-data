@@ -20,6 +20,44 @@ class BuildTest(unittest.TestCase):
         hall = {"name": "Big Book", "location": "Hall", "formatted_address": "1 Main St, Salem, OR", "latitude": 44.9}
         self.assertEqual(build.online_only(hall), hall)
 
+    def test_contact_phones_are_dropped(self):
+        record = {"name": "Never Alone", "phone": "541-555-0100", "contact_1_phone": "541-555-0199",
+                  "contact_1_name": "Pat", "contact_1_email": "pat@example.com"}
+        self.assertEqual(build.trim(record), {"name": "Never Alone", "phone": "541-555-0100"})
+
+    def test_youth_meetings_are_never_listed(self):
+        alanon = {"fellowship": "ALANON"}
+        self.assertIsNone(build.safe({"name": "Waymart Alateen", "types": ["Y"]}, alanon))
+        self.assertIsNone(build.safe({"name": "Hope Group", "types": ["Y", "S"]}, alanon))
+        self.assertIsNone(build.safe({"name": "Teen Narateen Group", "types": []}, {"fellowship": "OTHER"}))
+        # In AA lists "Y" means young people (adults), which stay; only the "with Alateen" tag goes.
+        self.assertEqual(build.safe({"name": "Young & Sober", "types": ["Y", "AL", "O"]}, {"fellowship": "AA"}),
+                         {"name": "Young & Sober", "types": ["Y", "O"]})
+
+    def test_al_anon_passcodes_stay_on_al_anons_pages(self):
+        record = {"name": "Message Of Hope AFG", "types": ["AL", "O", "ONL"],
+                  "conference_url": "https://us06web.zoom.us/j/83244266848?pwd=DcML7qmZqSifLW0sj7x4TSgz42fuL0.1",
+                  "conference_url_notes": "Meeting ID: 832 4426 6848\nPasscode: courage",
+                  "conference_phone": "+16465588656,,83244266848#,,,,*775640#",
+                  "notes": "Hybrid. Meeting ID 950 3846 5026 Pass code: afg123 Dial by your location. Alateen meets at the same time."}
+        out = build.safe(record, {"fellowship": "ALANON"})
+        self.assertEqual(out["conference_url"], "https://us06web.zoom.us/j/83244266848")
+        self.assertEqual(out["conference_url_notes"], "Meeting ID: 832 4426 6848")
+        self.assertEqual(out["conference_phone"], "+16465588656,,83244266848#")
+        self.assertNotIn("afg123", out["notes"])
+        self.assertNotIn("Alateen", out["notes"])
+        self.assertEqual(out["types"], ["O", "ONL"])
+        typed = build.safe({"name": "AFG", "conference_url": "https://us02web.zoom.us/j/85146909981pwd=01BWtjeb.1",
+                            "conference_phone": "Phone In: (929) 205-6099 ID#:862 5769 4948 Password: 4021"},
+                           {"fellowship": "ALANON"})
+        self.assertEqual(typed["conference_url"], "https://us02web.zoom.us/j/85146909981")
+        self.assertEqual(typed["conference_phone"], "Phone In: (929) 205-6099 ID#:862 5769 4948")
+
+    def test_a_list_can_leave_out_meetings_another_list_supplies(self):
+        brn = {"fellowship": "OTHER", "excludeTypes": ["RD", "RR", "RDO"]}
+        self.assertIsNone(build.safe({"name": "RD Spokane", "types": ["RD", "O"]}, brn))
+        self.assertIsNotNone(build.safe({"name": "Heart of Recovery", "types": ["HOR", "EN"]}, brn))
+
     def test_restricted_lists_need_a_key(self):
         evi = {"id": "aa-eviaa", "kind": "TSML", "url": "https://www.eviaa.org/wp-admin/admin-ajax.php?action=meetings",
                "restricted": True}

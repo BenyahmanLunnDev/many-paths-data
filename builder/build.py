@@ -40,13 +40,19 @@ PAGES = os.environ.get("PAGES_BASE", "https://benyahmanlunndev.github.io/many-pa
 UA = "Mozilla/5.0 ManyPaths/1.0 (daily meeting-list copy; github.com/BenyahmanLunnDev/many-paths-data)"
 
 # Fields the app reads from a Meeting Guide (12 Step Meeting List) record. Everything
-# else (edit links, authors, payment handles, feedback emails) is dropped.
+# else (edit links, authors, payment handles, feedback emails, and the "contact" names, emails
+# and phones, which are often a member's own) is dropped.
 KEEP = {
     "id", "slug", "name", "day", "time", "end_time", "types", "attendance_option", "approximate",
     "latitude", "longitude", "formatted_address", "location", "location_notes", "notes", "timezone",
-    "conference_url", "conference_url_notes", "conference_phone", "phone", "contact_1_phone", "url",
+    "conference_url", "conference_url_notes", "conference_phone", "phone", "url",
     "updated", "fellowship", "skip", "until",
 }
+
+# Meetings for young people from family programs (Alateen and the like) are never listed.
+YOUTH_NAME = re.compile(r"\b(?:ala-?teen|nara-?teen|coda-?teen|gam-?a-?teen)s?\b", re.I)
+# Al-Anon asks that online meeting passcodes not be passed around: they stay on Al-Anon's own pages.
+PASSCODE = re.compile(r"\b(?:pass\s*-?\s*code|pass\s*word|pwd)\b\s*(?:is\b)?\s*[:=#-]?\s*[^\s,;|]+", re.I)
 
 BMLT_FIELDS = (
     "id_bigint,meeting_name,weekday_tinyint,start_time,duration_time,time_zone,formats,venue_type,"
@@ -108,7 +114,7 @@ def build_extra(source, cache):
             pass
     reader = {"tsml_page": extra.read_tsml_page, "sheet": extra.read_sheet, "ical": extra.read_calendar}[source["type"]]
     try:
-        data = reader(source, get_text, cache, UA)
+        data = [r for r in (safe(m, source) for m in reader(source, get_text, cache, UA)) if r]
         if not data:
             raise ValueError("no meetings found")
         if old.get("count") and len(data) < old["count"] / 2:
@@ -159,6 +165,51 @@ def trim(record):
     return {k: v for k, v in record.items() if k in KEEP and v not in (None, "", [])}
 
 
+def without_passcodes(record):
+    """An Al-Anon meeting's join details with any passcode taken out (people get it from Al-Anon)."""
+    out = dict(record)
+    url = out.get("conference_url")
+    if isinstance(url, str) and "pwd=" in url.lower():
+        parts = urllib.parse.urlsplit(url)
+        query = [(k, v) for k, v in urllib.parse.parse_qsl(parts.query, keep_blank_values=True) if k.lower() != "pwd"]
+        url = parts._replace(query=urllib.parse.urlencode(query)).geturl()
+        # Typed by hand, a link can lose its "?" ("/j/851...pwd=..."): cut what's left.
+        out["conference_url"] = re.sub(r"[?&]?pwd=[^&#\s]*", "", url, flags=re.I).rstrip("?&")
+    phone = out.get("conference_phone")
+    if isinstance(phone, str):
+        if "," in phone:
+            # "number,,meeting ID#,,,,*passcode#": keep the number and the meeting ID.
+            head, *rest = phone.split(",")
+            rest = [r for r in rest if r.strip()]
+            phone = head + (",," + rest[0] if rest else "")
+        out["conference_phone"] = PASSCODE.sub("", phone).strip()
+    for field in ("conference_url_notes", "notes", "location_notes"):
+        text = out.get(field)
+        if isinstance(text, str):
+            text = PASSCODE.sub("", text)
+            # Lines about Alateen meeting at the same time say where young people gather.
+            text = re.sub(r"[^.\n]*\balateen\b[^.\n]*\.?", "", text, flags=re.I)
+            out[field] = re.sub(r"[ \t]+\n", "\n", text).strip()
+    return {k: v for k, v in out.items() if v not in (None, "", [])}
+
+
+def safe(record, source):
+    """A meeting as it may be listed, or None. Never lists youth meetings from family programs,
+    drops the "with Alateen" tag, honours a source's excludeTypes (lists that repeat meetings another
+    list already supplies) and keeps Al-Anon passcodes out."""
+    types = record.get("types") if isinstance(record.get("types"), list) else []
+    if YOUTH_NAME.search(str(record.get("name") or "")):
+        return None
+    family = source.get("fellowship") == "ALANON"
+    if family and "Y" in types:  # Al-Anon's code for an Alateen meeting
+        return None
+    if set(types) & set(source.get("excludeTypes", [])):
+        return None
+    if "AL" in types:
+        record = {**record, "types": [t for t in types if t != "AL"]}
+    return without_passcodes(record) if family else record
+
+
 def online_only(record):
     """A meeting from a list of online meetings (AA's Online Intergroup). Its "location" only repeats
     the meeting's name, which the apps would take for a place and call it "in person + online".
@@ -197,7 +248,7 @@ def fetch_one(source, keys):
         if not isinstance(data, list):
             raise ValueError("not a meeting list")
         if source["kind"] == "TSML":
-            data = [trim(m) for m in data if isinstance(m, dict)]
+            data = [r for r in (safe(trim(m), source) for m in data if isinstance(m, dict)) if r]
             if source.get("allOnline"):
                 data = [online_only(m) for m in data]
         if not data:

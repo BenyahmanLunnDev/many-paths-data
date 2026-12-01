@@ -36,6 +36,21 @@
     "area": "Worldwide and online"
   },
   {
+    "id": "buddhist-recovery-network",
+    "name": "Buddhist Recovery Network",
+    "fellowship": "OTHER",
+    "kind": "TSML",
+    "url": "https://buddhistrecovery.org/wp-admin/admin-ajax.php?action=meetings",
+    "website": "https://buddhistrecovery.org/meetings/",
+    "area": "Worldwide and online",
+    "excludeTypes": [
+      "RD",
+      "RR",
+      "RDO"
+    ],
+    "note": "Buddhist recovery groups beyond Recovery Dharma and Refuge Recovery (Heart of Recovery, Eight Step Recovery, Buddhist 12-step and others). Recovery Dharma and Refuge meetings come from their own lists."
+  },
+  {
     "id": "aa-online-intergroup",
     "name": "Online Intergroup of AA",
     "fellowship": "AA",
@@ -62,6 +77,45 @@
     "url": "curated_meetings.json",
     "area": "Lane County and Oregon",
     "note": "Groups with a calendar or list but no meeting feed: Restored Connections Peer Center (from its calendar, with holiday closures; last checked Nov 26, 2026) Lane County Al-Anon (from Al-Anon's own meeting search, Nov 27, 2026) Celebrate Recovery groups (from each church's own page, Nov 29, 2026), Dual Diagnosis Anonymous across Oregon and online (from DDA of Oregon's in-person and online meeting pages, Dec 1, 2026; both pages are checked weekly for changes) and NAMI Lane County support groups (from its calendar, Dec 1, 2026)."
+  },
+  {
+    "id": "alanon-pa-al-anon-org",
+    "name": "Pennsylvania Al-Anon",
+    "fellowship": "ALANON",
+    "kind": "TSML",
+    "url": "https://pa-al-anon.org/wp-admin/admin-ajax.php?action=meetings",
+    "website": "https://pa-al-anon.org/meetings/",
+    "area": "Pennsylvania",
+    "centerLat": 40.328,
+    "centerLng": -76.004,
+    "radiusMiles": 238.0,
+    "note": "Adult Al-Anon meetings shared openly by the Area. Alateen meetings are never listed, and online passcodes stay on the Area's own pages: open the listing to get one."
+  },
+  {
+    "id": "alanon-ga-al-anon-org",
+    "name": "Georgia Al-Anon",
+    "fellowship": "ALANON",
+    "kind": "TSML",
+    "url": "https://www.ga-al-anon.org/wp-admin/admin-ajax.php?action=meetings",
+    "website": "https://www.ga-al-anon.org/meetings/",
+    "area": "Georgia",
+    "centerLat": 33.817,
+    "centerLng": -84.202,
+    "radiusMiles": 222.0,
+    "note": "Adult Al-Anon meetings shared openly by the Area. Alateen meetings are never listed, and online passcodes stay on the Area's own pages: open the listing to get one."
+  },
+  {
+    "id": "alanon-district23alanon-org",
+    "name": "Al-Anon District 23 (Santa Cruz County)",
+    "fellowship": "ALANON",
+    "kind": "TSML",
+    "url": "https://district23alanon.org/wp-admin/admin-ajax.php?action=meetings",
+    "website": "https://district23alanon.org/meetings/",
+    "area": "Santa Cruz County, CA",
+    "centerLat": 36.983,
+    "centerLng": -121.954,
+    "radiusMiles": 32.0,
+    "note": "Adult Al-Anon meetings shared openly by the Area. Alateen meetings are never listed, and online passcodes stay on the Area's own pages: open the listing to get one."
   },
   {
     "id": "aa-eviaa",
@@ -115,6 +169,66 @@
     "centerLng": -114.6,
     "radiusMiles": 300,
     "restricted": true
+  },
+  {
+    "id": "aa-wyomingaa-org",
+    "name": "AA Area 76: Wyoming",
+    "fellowship": "AA",
+    "kind": "TSML",
+    "url": "https://wyomingaa.org/12step/wp-admin/admin-ajax.php?action=meetings",
+    "website": "https://wyomingaa.org/12step/index.php/meetings/",
+    "area": "Wyoming",
+    "centerLat": 42.851,
+    "centerLng": -106.957,
+    "radiusMiles": 221.0
+  },
+  {
+    "id": "aa-aacolumbia-org",
+    "name": "Greater Columbia Intergroup (AA)",
+    "fellowship": "AA",
+    "kind": "TSML",
+    "url": "https://aacolumbia.org/wp-admin/admin-ajax.php?action=meetings",
+    "website": "https://aacolumbia.org/meetings/",
+    "area": "Columbia, Aiken, Florence and the Midlands, SC",
+    "centerLat": 34.001,
+    "centerLng": -81.018,
+    "radiusMiles": 85.0
+  },
+  {
+    "id": "aa-oahuaa-org",
+    "name": "Oahu Intergroup of Hawaii (AA)",
+    "fellowship": "AA",
+    "kind": "TSML",
+    "url": "https://oahuaa.org/wp-admin/admin-ajax.php?action=meetings",
+    "website": "https://oahuaa.org/meetings/",
+    "area": "Oahu, HI",
+    "centerLat": 21.334,
+    "centerLng": -157.834,
+    "radiusMiles": 44.0
+  },
+  {
+    "id": "aa-centralalaa-org",
+    "name": "Central Alabama Intergroup (AA)",
+    "fellowship": "AA",
+    "kind": "TSML",
+    "url": "https://centralalaa.org/wp-admin/admin-ajax.php?action=meetings",
+    "website": "https://centralalaa.org/meetings/",
+    "area": "Montgomery, Prattville, Selma and central Alabama",
+    "centerLat": 32.385,
+    "centerLng": -86.258,
+    "radiusMiles": 65.0
+  },
+  {
+    "id": "aa-aa6wv-org",
+    "name": "AA District 6 (West Virginia)",
+    "fellowship": "AA",
+    "kind": "TSML",
+    "url": "https://aa6wv.org/wp-admin/admin-ajax.php?action=meetings",
+    "website": "https://aa6wv.org/meetings/",
+    "area": "Wheeling and the Northern Panhandle, WV",
+    "centerLat": 40.063,
+    "centerLng": -80.728,
+    "radiusMiles": 32.0
   },
   {
     "id": "link-meeting-guide",
@@ -174,25 +288,13 @@
     "note": "Their list isn't shared in the format apps can read, so Many Paths links to it instead."
   },
   {
-    "id": "link-aa-oahu",
-    "name": "Oahu Intergroup of Hawaii (AA)",
-    "fellowship": "AA",
-    "kind": "LINK",
-    "website": "http://www.oahucentraloffice.com",
-    "area": "Oahu, HI",
-    "centerLat": 21.47,
-    "centerLng": -157.98,
-    "radiusMiles": 35,
-    "note": "Their list isn't shared in the format apps can read, so Many Paths links to it instead."
-  },
-  {
     "id": "link-al-anon",
     "name": "Al-Anon and Alateen meetings",
     "fellowship": "OTHER",
     "kind": "LINK",
     "website": "https://al-anon.org/al-anon-meetings/find-an-al-anon-meeting/",
     "area": "Nationwide and online",
-    "note": "For families and friends of people who drink. Al-Anon doesn't share its list with other apps yet."
+    "note": "For families and friends of people who drink. Many Paths lists Al-Anon where an Area shares its list (Pennsylvania, Georgia and Santa Cruz County) and in Lane County, OR; use Al-Anon's own search everywhere else."
   },
   {
     "id": "link-smart",
