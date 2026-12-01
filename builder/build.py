@@ -41,16 +41,17 @@ import places
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = os.environ.get("PAGES_BASE", "https://benyahmanlunndev.github.io/many-paths-data/")
 # Says who's asking and where to read about it. (Some hosts refuse anything containing "compatible;".)
-UA = "Mozilla/5.0 ManyPaths/1.0 (daily meeting-list copy; github.com/BenyahmanLunnDev/many-paths-data)"
+UA = "Mozilla/5.0 ManyPaths/1.0 (daily meeting-list copy; +https://manypathsmeetings.com/for-list-owners/)"
 
 # Fields the app reads from a Meeting Guide (12 Step Meeting List) record. Everything
 # else (edit links, authors, payment handles, feedback emails, and the "contact" names, emails
-# and phones, which are often a member's own) is dropped.
+# and phones, which are often a member's own) is dropped. feedback_url is the list owner's own
+# correction form, so people can report a change straight to them.
 KEEP = {
     "id", "slug", "name", "day", "time", "end_time", "types", "attendance_option", "approximate",
     "latitude", "longitude", "formatted_address", "location", "location_notes", "notes", "timezone",
     "conference_url", "conference_url_notes", "conference_phone", "phone", "url",
-    "updated", "fellowship", "skip", "until",
+    "updated", "fellowship", "skip", "until", "feedback_url",
 }
 
 # Meetings for young people from family programs (Alateen and the like) are never listed.
@@ -413,7 +414,9 @@ tr.failed td:nth-child(3){{color:var(--bad);font-weight:600}}tr.previous td:nth-
 <p>Built {manifest['generatedAt']}. {counts['ok']} lists fresh today, {counts['previous']} kept from an earlier day,
 {counts['failed']} unavailable, {counts['meetings']} meetings in all. Every list belongs to the group that publishes it;
 this copy is refreshed daily for the <a href="https://github.com/BenyahmanLunnDev/many-paths-data">Many Paths</a> app.
-Restricted lists are not copied without the group's permission.</p>
+Restricted lists are not copied without the group's permission.
+<a href="https://manypathsmeetings.com/for-list-owners/">For meeting-list owners: what Many Paths does with your list, and how to
+share a key, send corrections or be removed.</a></p>
 <div class="wrap"><table><tr><th>List</th><th>Area</th><th>Today</th><th>Meetings</th><th>Problem</th></tr>
 {''.join(rows)}</table></div></main></body></html>
 """, encoding="utf-8")

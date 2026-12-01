@@ -1,6 +1,12 @@
 # Many Paths meeting data
 
-A daily copy of the public recovery-meeting lists the [Many Paths](https://github.com/BenyahmanLunnDev) Android app shows. That covers NA online, Refuge Recovery, Recovery Dharma, Crystal Meth Anonymous, and about 230 AA intergroups and areas that share their lists openly, plus a few hand-entered local groups.
+A daily copy of the public recovery-meeting lists that [Many Paths](https://manypathsmeetings.com) shows on iPhone,
+Android and the web. It reads more than 300 lists: AA intergroups and areas, Al-Anon and Nar-Anon areas, NA (from the BMLT
+aggregator's daily export), Cocaine Anonymous, Crystal Meth Anonymous, Overeaters Anonymous, CoDA, S.L.A.A., Recovery
+Dharma, Refuge Recovery and other Buddhist recovery groups, plus a few hand-entered local groups.
+
+**Run a meeting list?** [For meeting-list owners](https://manypathsmeetings.com/for-list-owners/) explains what Many Paths
+does with your list, and how to share a key, send corrections or be removed. Or email hello@manypathsmeetings.com.
 
 **Status page:** https://benyahmanlunndev.github.io/many-paths-data/
 
@@ -14,7 +20,9 @@ A daily copy of the public recovery-meeting lists the [Many Paths](https://githu
 - **A restricted feed is never read** without the group's permission (a sharing key in the `SOURCE_KEYS` secret).
 - Many AA lists are "restricted" only because that's the 12 Step Meeting List plugin's default. For those, the group's **public meetings page** (what any visitor sees) is copied about once a week, each list on its own weekday, if the site's robots.txt allows it. The apps show these as "copied from their website on <date>" with a link back, and a copy is replaced by the group's own feed if it shares a key, or removed if the group asks. See `sources/copy_sources.json`.
 - Sites that block automated requests aren't worked around; the app reads them directly instead.
-- Each record is trimmed to the fields the app uses. Edit links, authors, payment handles and feedback emails are dropped.
+- Each record is trimmed to the fields the app uses. Contact names, emails and phones, edit links, authors, payment handles
+  and feedback emails are dropped. Youth meetings from family groups (Alateen, Narateen) are never listed, and Al-Anon
+  and Nar-Anon online passcodes are taken out of links and notes.
 - If a site is down, yesterday's copy is kept and marked as such on the status page.
 
 Every list belongs to the group that publishes it. Corrections belong on the group's own site, and they show up here the next day.
