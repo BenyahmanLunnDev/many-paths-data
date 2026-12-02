@@ -5,6 +5,8 @@ Lists that aren't served as a Meeting Guide feed, turned into one:
              (read like a visitor reads it; the restricted feed itself is never touched)
   sheet      a public Google Sheet in (roughly) the Meeting Guide column layout
   ical       a public calendar feed of weekly meetings (a group's Google Calendar)
+  nnj        Northern New Jersey AA's public directory (county lists plus each meeting's page)
+  montana    Montana AA's public directory (one page per town)
 
 Addresses get coordinates from the US Census Bureau geocoder, cached between runs.
 """
@@ -19,6 +21,7 @@ import time
 import urllib.parse
 import urllib.request
 import uuid
+from pathlib import Path
 
 import ical
 
@@ -278,7 +281,7 @@ def add_details(meetings, fetch_text, pause=0.5):
                 if join:
                     details["conference_url"] = html.unescape(join.group(1))
                 for cls, field in (("location-notes", "location_notes"), ("meeting-notes", "notes")):
-                    block = re.search(rf'class="[^"]*{cls}[^"]*"[^>]*>(.*?)</(?:div|section|p|li)>', main, re.S)
+                    block = re.search(rf'class="[^"]*\b{cls}\b[^"]*"[^>]*>(.*?)</(?:div|section|p|li)>', main, re.S)
                     if block and page_text(block.group(1)):
                         details[field] = page_text(block.group(1))[:600]
                 seen[url] = details
@@ -405,3 +408,177 @@ def finish(meetings, addresses, cache, ua):
             continue  # can't place it on the map, and it has no online part
         out.append(m)
     return out
+
+
+# ---------------------------------------------------------------- custom AA directories (not 12 Step Meeting List)
+
+PHONE_OR_EMAIL = re.compile(r"\(?\b\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+
+
+def public_notes(*parts):
+    """Free-text notes from a directory, without phone numbers or email addresses (they may be a member's own)."""
+    text = " ".join(p for p in parts if p)
+    text = PHONE_OR_EMAIL.sub("", text)
+    return re.sub(r"\s{2,}", " ", text).strip(" ;,")
+
+
+def cell_text(fragment):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment or ""))).strip()
+
+
+NNJ_BASE = "https://www.nnjaa.org/intergroup/cgi-bin/"
+NNJ_TYPES = {"open": "O", "closed": "C", "speaker": "SP", "discussion": "D", "step": "ST", "beginner": "BE",
+             "big book": "B", "literature": "LIT", "traditions": "TR"}
+
+
+def parse_nnj_county(page):
+    """Rows of a Northern NJ county list: day, time, town, place and street, formats, meeting id, online link."""
+    rows = []
+    for row in re.findall(r'<tr>\s*<td class="day">.*?</tr>', page, re.S):
+        cells = dict(re.findall(r'<td class="([a-z]+)">(.*?)(?=<td|</tr>)', row, re.S))
+        mid = re.search(r"meetingid=(\d+)", row)
+        day = DAYS.get(cell_text(cells.get("day")).lower())
+        start = clock(cell_text(cells.get("time")))
+        if not mid or day is None or not start:
+            continue
+        loc = cells.get("location", "")
+        bold = [cell_text(b) for b in re.findall(r"<b>(.*?)</b>", loc, re.S)]
+        link = re.search(r"href='(https?://[^']+)'", loc) or re.search(r'href="(https?://[^"]+)"', loc)
+        place_street = cell_text(re.sub(r"<b>.*?</b>|<a[^>]*>.*?</a>", " ", loc, flags=re.S)).strip(" ,")
+        parts = [p.strip() for p in place_street.split(",") if p.strip()]
+        if parts and re.match(r"\d", parts[0]):
+            place, street = "", ", ".join(parts)
+        else:
+            place, street = (parts[0] if parts else ""), ", ".join(parts[1:])
+        words = cell_text(cells.get("type")).lower()
+        types = [code for word, code in NNJ_TYPES.items() if re.search(r"\b" + word + r"\b", words)]
+        if "wheelchair" in loc.lower():
+            types.append("X")
+        rows.append({"mid": mid.group(1), "day": day, "time": start, "town": cell_text(cells.get("town")),
+                     "place": place, "street": street, "types": types, "link": link.group(1) if link else "",
+                     "notes": "; ".join(b.strip("()") for b in bold if b)})
+    return rows
+
+
+def nnj_detail(page):
+    """Group name, coordinates, ZIP and special information from a Northern NJ meeting's own page."""
+    page = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", page, flags=re.S)
+    text = "\n".join(l.strip() for l in html.unescape(re.sub(r"<[^>]+>", "\n", page)).splitlines() if l.strip())
+    group = re.search(r"Group:\s*\n?([^\n]+)", text)
+    lat = re.search(r"Latitude:\s*\n?(-?[\d.]+)\D{0,3}([NS])", text)
+    lng = re.search(r"Longitude:\s*\n?(-?[\d.]+)\D{0,3}([EW])", text)
+    zip_code = re.search(r",\s*NJ,?\s*(\d{5})", text)
+    special = re.search(r"Special Information:\s*\n?(.*?)\n(?:Map:|This map)", text, re.S)
+    out = {"group": group.group(1).strip() if group else None}
+    if lat and lng:
+        out["lat"] = round(float(lat.group(1)) * (-1 if lat.group(2) == "S" else 1), 6)
+        out["lng"] = round(float(lng.group(1)) * (-1 if lng.group(2) == "W" else 1), 6)
+    if zip_code:
+        out["zip"] = zip_code.group(1)
+    if special:
+        out["special"] = re.sub(r"\s+", " ", special.group(1)).strip()[:600]
+    return out
+
+
+def read_nnj(source, fetch_text, cache, ua, pause=2.0):
+    """Northern New Jersey AA's public directory (nnjaa.org), read county by county. Group names and map points
+    are on each meeting's own page: those come from sources/<details_seed> (read once, slowly) and only new
+    meetings' pages are opened, a few per run."""
+    seed_path = Path(__file__).resolve().parent.parent / "sources" / source["details_seed"]
+    details = json.loads(seed_path.read_text(encoding="utf-8")) if seed_path.exists() else {}
+    today = dt.date.today().isoformat()
+    rows, seen = [], set()
+    for county in source["counties"]:
+        page = fetch_text(NNJ_BASE + "list_by_county.php?" + urllib.parse.urlencode({"county": county, "url": "", "sortby": "Day"}))
+        for r in parse_nnj_county(page):
+            if r["mid"] not in seen:
+                seen.add(r["mid"])
+                rows.append(r)
+        time.sleep(pause)
+    budget = source.get("new_details_per_run", 80)
+    for r in rows:
+        d = details.get(r["mid"])
+        if (not d or "error" in d) and budget > 0:
+            budget -= 1
+            try:
+                details[r["mid"]] = nnj_detail(fetch_text(NNJ_BASE + f"directions.php?meetingid={r['mid']}"))
+            except Exception:  # noqa: BLE001 - next week
+                pass
+            time.sleep(pause)
+    meetings, addresses = [], {}
+    for r in rows:
+        d = details.get(r["mid"]) or {}
+        name = d.get("group") or r["place"] or "AA meeting"
+        m = {"id": f"nnj-{r['mid']}", "name": name, "day": r["day"], "time": r["time"], "timezone": "America/New_York",
+             "types": r["types"], "location": r["place"], "conference_url": r["link"],
+             "notes": public_notes(r["notes"], d.get("special")),
+             "url": NNJ_BASE + f"directions.php?meetingid={r['mid']}", "updated": today}
+        if r["street"]:
+            m["formatted_address"] = ", ".join(x for x in (r["street"], r["town"], f"NJ {d.get('zip', '')}".strip()) if x)
+            m["attendance_option"] = "hybrid" if r["link"] else "in_person"
+            if d.get("lat") is not None:
+                m["latitude"], m["longitude"] = d["lat"], d["lng"]
+            else:
+                key = address_key(r["street"], r["town"], "NJ", d.get("zip", ""))
+                addresses[key] = (r["street"], r["town"], "NJ", d.get("zip", ""))
+                m["_geo"] = key
+        elif r["link"]:
+            m["attendance_option"] = "online"
+        else:
+            continue
+        meetings.append({k: v for k, v in m.items() if v not in (None, "", [])})
+    return finish(meetings, addresses, cache, ua)
+
+
+MONTANA_BASE = "https://www.aa-montana.org/"
+MONTANA_FLAGS = {"Closed Meeting": "C", "Open Meeting": "O", "Mobility Accessible": "X", "Babysitting Available": "BA",
+                 "Women's Meeting": "W", "Men's Meeting": "M"}
+
+
+def parse_montana_city(page, city):
+    rows = []
+    for row in re.findall(r"<tr>\s*<td>.*?</tr>", page, re.S):
+        row = re.sub(r"<!--.*?-->", "", row, flags=re.S)
+        tds = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)
+        if len(tds) < 5:
+            continue
+        name, day, notes, when, street = (cell_text(t) for t in tds[:5])
+        day, start = DAYS.get(day.lower()), clock(when)
+        if day is None or not start or not name:
+            continue
+        flags = re.findall(r'title="([^"]+)">\s*<i class="check"', row)
+        rows.append({"name": re.sub(r"\s*\((?:C|O|O/C|C/O)\)\s*$", "", name), "day": day, "time": start,
+                     "notes": notes, "street": street, "city": city,
+                     "types": [MONTANA_FLAGS[f] for f in flags if f in MONTANA_FLAGS]})
+    return rows
+
+
+def read_montana(source, fetch_text, cache, ua, pause=2.0):
+    """Montana AA's public directory (aa-montana.org), one page per town. Addresses get map points from the
+    Census geocoder (cached between runs)."""
+    towns = [html.unescape(t) for t in re.findall(r"meetings\.php\?city=([^\"'&]+)", fetch_text(MONTANA_BASE + "meetings.php"))]
+    today = dt.date.today().isoformat()
+    meetings, addresses = [], {}
+    for town in dict.fromkeys(towns):
+        time.sleep(pause)
+        url = MONTANA_BASE + "index.php?" + urllib.parse.urlencode({"city": town})
+        for n, r in enumerate(parse_montana_city(fetch_text(url), town)):
+            # A Zoom meeting ID is a join link in another form (zoom.us/j/<id>); the passcode stays in the notes.
+            zoom = re.search(r"zoom\s*(?:meeting\s*)?id\s*[:#]?\s*(\d[\d ]{8,13}\d)", r["notes"], re.I)
+            link = "https://zoom.us/j/" + re.sub(r"\D", "", zoom.group(1)) if zoom else ""
+            m = {"id": f"mt-{re.sub(r'[^a-z0-9]+', '-', town.lower())}-{n}", "name": r["name"], "day": r["day"],
+                 "time": r["time"], "timezone": "America/Denver", "types": r["types"], "notes": public_notes(r["notes"]),
+                 "conference_url": link, "url": url, "updated": today}
+            if r["street"] and not re.search(r"online|zoom|virtual", r["street"], re.I):
+                m["formatted_address"] = f"{r['street']}, {town}, MT"
+                m["attendance_option"] = "hybrid" if link else "in_person"
+                street = re.sub(r",?\s*(?:#|suite\b|ste\.?\s|apt\.?\s|unit\b|room\b|rm\.?\s)\s*\S+$", "", r["street"], flags=re.I)
+                key = address_key(street, town, "MT", "")
+                addresses[key] = (street, town, "MT", "")
+                m["_geo"] = key
+            elif link:
+                m["attendance_option"] = "online"
+            else:
+                continue  # no address and no way to join: nothing to show
+            meetings.append({k: v for k, v in m.items() if v not in (None, "", [])})
+    return finish(meetings, addresses, cache, ua)

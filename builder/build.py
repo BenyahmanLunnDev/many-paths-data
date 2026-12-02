@@ -125,7 +125,8 @@ def build_extra(source, cache):
             return get_json(PAGES + f"v1/feeds/{sid}.json", timeout=60), dict(old)
         except Exception:  # noqa: BLE001 - fall through and rebuild
             pass
-    reader = {"tsml_page": extra.read_tsml_page, "sheet": extra.read_sheet, "ical": extra.read_calendar}[source["type"]]
+    reader = {"tsml_page": extra.read_tsml_page, "sheet": extra.read_sheet, "ical": extra.read_calendar,
+              "nnj": extra.read_nnj, "montana": extra.read_montana}[source["type"]]
     try:
         data = [r for r in (safe(m, source) for m in reader(source, get_text, cache, UA)) if r]
         if not data:

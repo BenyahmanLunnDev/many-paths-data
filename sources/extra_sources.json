@@ -125,5 +125,49 @@
   "timezone": "America/Chicago",
   "area": "Shreveport, Bossier City and Minden, LA",
   "refreshDays": 1
+ },
+ {
+  "id": "aa-nnjaa-public",
+  "name": "Northern New Jersey Intergroup (AA)",
+  "type": "nnj",
+  "counties": [
+   "Bergen",
+   "Essex",
+   "Hudson",
+   "Hunterdon",
+   "Mercer",
+   "Middlesex",
+   "Monmouth",
+   "Morris",
+   "Ocean",
+   "Passaic",
+   "Somerset",
+   "Sussex",
+   "Union",
+   "Warren"
+  ],
+  "details_seed": "nnj_details.json",
+  "new_details_per_run": 80,
+  "website": "https://www.nnjaa.org/intergroup/cgi-bin/search_options.php",
+  "state": "NJ",
+  "timezone": "America/New_York",
+  "area": "Northern and central New Jersey",
+  "refreshDays": 7,
+  "weekday": 2,
+  "enabled": true,
+  "note": "Copied about once a week from the intergroup's public meeting finder (robots.txt allows it), with a link back to each meeting's page. Its site isn't the 12 Step Meeting List, so there's no feed to share."
+ },
+ {
+  "id": "aa-montana-public",
+  "name": "AA Area 40: Montana",
+  "type": "montana",
+  "website": "https://www.aa-montana.org/meetings.php",
+  "state": "MT",
+  "timezone": "America/Denver",
+  "area": "Montana",
+  "refreshDays": 7,
+  "weekday": 3,
+  "enabled": true,
+  "note": "Copied about once a week from the Area's public meeting directory (one page per town; robots.txt allows it), with a link back to each town's list."
  }
 ]

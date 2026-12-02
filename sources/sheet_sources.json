@@ -102,5 +102,33 @@
     "centerLng": -93.74,
     "radiusMiles": 48,
     "note": "Read daily from the group's public Google Sheet by many-paths-data."
+  },
+  {
+    "id": "aa-nnjaa-public",
+    "name": "Northern New Jersey Intergroup (AA)",
+    "fellowship": "AA",
+    "kind": "TSML",
+    "url": "https://benyahmanlunndev.github.io/many-paths-data/v1/feeds/aa-nnjaa-public.json",
+    "website": "https://www.nnjaa.org/intergroup/cgi-bin/search_options.php",
+    "area": "Northern and central New Jersey",
+    "centerLat": 40.7,
+    "centerLng": -74.266,
+    "radiusMiles": 62,
+    "copyOf": "aa-nnjaa-org",
+    "note": "Copied about once a week from the intergroup's public meeting finder, with a link back to each meeting's page."
+  },
+  {
+    "id": "aa-montana-public",
+    "name": "AA Area 40: Montana",
+    "fellowship": "AA",
+    "kind": "TSML",
+    "url": "https://benyahmanlunndev.github.io/many-paths-data/v1/feeds/aa-montana-public.json",
+    "website": "https://www.aa-montana.org/meetings.php",
+    "area": "Montana",
+    "centerLat": 47.0,
+    "centerLng": -109.6,
+    "radiusMiles": 360,
+    "copyOf": "aa-aa-montana-org",
+    "note": "Copied about once a week from the Area's public meeting directory, with a link back to each town's list."
   }
 ]

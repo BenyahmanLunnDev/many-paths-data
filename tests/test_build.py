@@ -77,6 +77,24 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(extra.sheet_date(""), "")
         self.assertEqual(extra.sheet_date("soon"), "")
 
+    def test_northern_new_jersey_and_montana_directories(self):
+        import extra
+        nj = ("<tr>  <td class=\"day\"><b>Sunday</b></td>\n  <td class=\"time\"><b> 8:30 AM</b></td>\n"
+              "  <td class=\"town\">Skillman</td>\n  <td class=\"location\">The 124 Club, 124 Montgomery Road <b>(HYBRID)</b>"
+              " <a href='https://zoom.us/j/79839909472'><img src=\"../images/videochat.gif\"></a>"
+              "<img src=\"../images/Wheelchair.gif\"></font></td>  <td class=\"type\"><b><font>Open Speaker Discussion"
+              "<td align=\"left\"><input onClick=\"parent.location='directions.php?meetingid=3902'\"></td>\n</tr>")
+        row = extra.parse_nnj_county(nj)[0]
+        self.assertEqual((row["mid"], row["day"], row["time"], row["town"]), ("3902", 0, "08:30", "Skillman"))
+        self.assertEqual((row["place"], row["street"], row["link"]), ("The 124 Club", "124 Montgomery Road", "https://zoom.us/j/79839909472"))
+        self.assertEqual(row["types"], ["O", "SP", "D", "X"])
+        mt = ("<tr> <td>644 Group(C)</td> <td>Sunday</td> <td>discussion</td> <td>8:00 pm</td> <td>510 Cook Ave</td>"
+              " <td class=\"notforsmall\"> <span class=\"pretty\" title=\"Closed Meeting\"> <!-- closed --> <i class=\"check\">!</i></span> </td>"
+              " <td class=\"notforsmall\"> <span class=\"pretty\" title=\"Mobility Accessible\"> <i class=\"check\">!</i></span> </td> </tr>")
+        m = extra.parse_montana_city(mt, "Billings")[0]
+        self.assertEqual((m["name"], m["day"], m["time"], m["street"], m["types"]), ("644 Group", 0, "20:00", "510 Cook Ave", ["C", "X"]))
+        self.assertEqual(extra.public_notes("Call 406-555-1212 or a@b.org", "Side door"), "Call or Side door")
+
     def test_restricted_lists_need_a_key(self):
         evi = {"id": "aa-eviaa", "kind": "TSML", "url": "https://www.eviaa.org/wp-admin/admin-ajax.php?action=meetings",
                "restricted": True}
