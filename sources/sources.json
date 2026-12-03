@@ -353,16 +353,16 @@
     "radiusMiles": 85.0
   },
   {
-    "id": "aa-oahuaa-org",
+    "id": "link-aa-oahu",
     "name": "Oahu Intergroup of Hawaii (AA)",
     "fellowship": "AA",
-    "kind": "TSML",
-    "url": "https://oahuaa.org/wp-admin/admin-ajax.php?action=meetings",
+    "kind": "LINK",
     "website": "https://oahuaa.org/meetings/",
     "area": "Oahu, HI",
-    "centerLat": 21.334,
-    "centerLng": -157.834,
-    "radiusMiles": 44.0
+    "centerLat": 21.47,
+    "centerLng": -157.98,
+    "radiusMiles": 35,
+    "note": "Oahu Intergroup asks that people find its meetings on its own website."
   },
   {
     "id": "aa-centralalaa-org",

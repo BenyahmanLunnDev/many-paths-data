@@ -148,12 +148,21 @@ def feed_key(url):
     return urllib.parse.urlsplit(url)._replace(scheme="", query="", fragment="").geturl().lstrip("/").removeprefix("www.").lower()
 
 
+def listable(source):
+    """False for a list whose owner asked not to be listed (sources/do_not_list.json); a plain link stays."""
+    if source.get("kind") == "LINK":
+        return True
+    blocked = {d["domain"] for d in json.loads((ROOT / "sources/do_not_list.json").read_text(encoding="utf-8"))}
+    host = urllib.parse.urlsplit(source.get("url") or "").netloc.lower().removeprefix("www.")
+    return not any(host == d or host.endswith("." + d) for d in blocked)
+
+
 def load_sources():
     """Hand-maintained sources win over generated ones for the same feed, as in the app."""
     manual = json.loads((ROOT / "sources/sources.json").read_text(encoding="utf-8"))
     generated = json.loads((ROOT / "sources/aa_sources.json").read_text(encoding="utf-8"))
     seen = {feed_key(s["url"]) for s in manual if s.get("url")}
-    return manual + [s for s in generated if feed_key(s["url"]) not in seen]
+    return [s for s in manual + [s for s in generated if feed_key(s["url"]) not in seen] if listable(s)]
 
 
 def web_sources():
@@ -162,7 +171,7 @@ def web_sources():
     seen = {feed_key(s["url"]) for s in manual if s.get("url")}
     rest = [s for name in ("aa_sources.json", "sheet_sources.json", "copy_sources.json") if (ROOT / "sources" / name).exists()
             for s in json.loads((ROOT / "sources" / name).read_text(encoding="utf-8"))]
-    return manual + [s for s in rest if not s.get("url") or feed_key(s["url"]) not in seen]
+    return [s for s in manual + [s for s in rest if not s.get("url") or feed_key(s["url"]) not in seen] if listable(s)]
 
 
 def parse_keys(text):
