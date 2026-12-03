@@ -169,5 +169,17 @@
   "weekday": 3,
   "enabled": true,
   "note": "Copied about once a week from the Area's public meeting directory (one page per town; robots.txt allows it), with a link back to each town's list."
+ },
+ {
+  "id": "lifering-meetings",
+  "name": "LifeRing Secular Recovery",
+  "type": "file",
+  "file": "lifering_meetings.json",
+  "website": "https://meetings.lifering.org/meetings/",
+  "fellowship": "LIFERING",
+  "refreshDays": 1,
+  "enabled": true,
+  "note": "LifeRing's own spreadsheet of its meetings, sent by its Executive Director on 2026-12-02 for Many Paths, cleaned by lifering_convert.py in many-paths-research/lifering: no phone numbers, emails or convenors' names, online meetings without their descriptions (often a convenor's own story), and meetings on hiatus left out. Online join links are on LifeRing's page for each meeting. Replaced when LifeRing sends a newer list.",
+  "decision": "Added 2026-12-03 at LifeRing's invitation (reply to the 2026-12-02 email)."
  }
 ]

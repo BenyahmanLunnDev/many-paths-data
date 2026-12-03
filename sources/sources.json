@@ -592,11 +592,11 @@
   },
   {
     "id": "link-lifering",
-    "name": "LifeRing online meetings",
-    "fellowship": "OTHER",
+    "name": "LifeRing meetings",
+    "fellowship": "LIFERING",
     "kind": "LINK",
-    "website": "https://meetings.lifering.org/meetings/?scope=only",
-    "area": "Online"
+    "website": "https://meetings.lifering.org/meetings/",
+    "area": "In person and online"
   },
   {
     "id": "link-celebrate",

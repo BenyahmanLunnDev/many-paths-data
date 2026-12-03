@@ -7,6 +7,7 @@ Lists that aren't served as a Meeting Guide feed, turned into one:
   ical       a public calendar feed of weekly meetings (a group's Google Calendar)
   nnj        Northern New Jersey AA's public directory (county lists plus each meeting's page)
   montana    Montana AA's public directory (one page per town)
+  file       meetings an organization sent us as a spreadsheet, kept in sources/ (LifeRing)
 
 Addresses get coordinates from the US Census Bureau geocoder, cached between runs.
 """
@@ -581,4 +582,29 @@ def read_montana(source, fetch_text, cache, ua, pause=2.0):
             else:
                 continue  # no address and no way to join: nothing to show
             meetings.append({k: v for k, v in m.items() if v not in (None, "", [])})
+    return finish(meetings, addresses, cache, ua)
+
+
+# ---------------------------------------------------------------- lists an organization sent us
+
+SOURCES_DIR = Path(__file__).resolve().parent.parent / "sources"
+
+
+def read_file(source, fetch_text, cache, ua):
+    """Meetings an organization sent as a spreadsheet, cleaned and kept in sources/<file> (its "source" line
+    says who sent it and when). Nothing is fetched except map points for in-person addresses (cached)."""
+    path = Path(source["file"])
+    data = json.loads((path if path.is_absolute() else SOURCES_DIR / path).read_text(encoding="utf-8"))
+    meetings, addresses = [], {}
+    for raw in data["meetings"]:
+        m = {k: v for k, v in raw.items() if k not in ("street", "city", "state", "zip")}
+        street = raw.get("street")
+        if street:
+            city, state, zip_code = raw.get("city", ""), raw.get("state", ""), raw.get("zip", "")
+            m["formatted_address"] = ", ".join(x for x in (street, city, f"{state} {zip_code}".strip()) if x)
+            if "latitude" not in m:
+                key = address_key(street, city, state, zip_code)
+                addresses[key] = (street, city, state, zip_code)
+                m["_geo"] = key
+        meetings.append(m)
     return finish(meetings, addresses, cache, ua)

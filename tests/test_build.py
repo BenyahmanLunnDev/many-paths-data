@@ -95,6 +95,30 @@ class BuildTest(unittest.TestCase):
         self.assertEqual((m["name"], m["day"], m["time"], m["street"], m["types"]), ("644 Group", 0, "20:00", "510 Cook Ave", ["C", "X"]))
         self.assertEqual(extra.public_notes("Call 406-555-1212 or a@b.org", "Side door"), "Call or Side door")
 
+    def test_a_list_an_organization_sent_us(self):
+        import json
+        import tempfile
+        import extra
+        sent = {"source": "test", "meetings": [
+            {"id": "lr-1", "name": "Kaiser Oakland", "day": 2, "time": "12:00", "timezone": "America/Los_Angeles",
+             "location": "Room 4", "street": "380 W. MacArthur Blvd", "city": "Oakland", "state": "CA", "zip": "94609",
+             "attendance_option": "in_person"},
+            {"id": "lr-2", "name": "Lean On Me", "day": 6, "time": "08:00", "timezone": "America/Los_Angeles",
+             "attendance_option": "online", "url": "https://meetings.lifering.org/meetings/1058/"},
+            {"id": "lr-3", "name": "Nowhere", "day": 1, "time": "09:00", "street": "1 Lost Rd", "city": "X", "state": "CA",
+             "attendance_option": "in_person"}]}
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "sent.json"
+            path.write_text(json.dumps(sent), encoding="utf-8")
+            cache = {extra.address_key("380 W. MacArthur Blvd", "Oakland", "CA", "94609"): [37.82, -122.26],
+                     extra.address_key("1 Lost Rd", "X", "CA", ""): []}  # looked up before, not found
+            out = extra.read_file({"file": str(path)}, None, cache, "test")
+        self.assertEqual([m["id"] for m in out], ["lr-1", "lr-2"])  # an address with no map point and no link is left out
+        self.assertEqual(out[0]["formatted_address"], "380 W. MacArthur Blvd, Oakland, CA 94609")
+        self.assertEqual((out[0]["latitude"], out[0]["longitude"]), (37.82, -122.26))
+        self.assertNotIn("street", out[0])
+        self.assertEqual(out[1]["attendance_option"], "online")
+
     def test_restricted_lists_need_a_key(self):
         evi = {"id": "aa-eviaa", "kind": "TSML", "url": "https://www.eviaa.org/wp-admin/admin-ajax.php?action=meetings",
                "restricted": True}

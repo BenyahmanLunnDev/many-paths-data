@@ -130,5 +130,15 @@
     "radiusMiles": 360,
     "copyOf": "aa-aa-montana-org",
     "note": "Copied about once a week from the Area's public meeting directory, with a link back to each town's list."
+  },
+  {
+    "id": "lifering-meetings",
+    "name": "LifeRing Secular Recovery",
+    "fellowship": "LIFERING",
+    "kind": "TSML",
+    "url": "https://benyahmanlunndev.github.io/many-paths-data/v1/feeds/lifering-meetings.json",
+    "website": "https://meetings.lifering.org/meetings/",
+    "area": "Online, plus in-person meetings in CA, CO, IL, MI, OH and more",
+    "note": "LifeRing's own list of its meetings, shared with Many Paths by LifeRing."
   }
 ]
