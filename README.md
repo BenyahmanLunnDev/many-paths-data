@@ -30,7 +30,7 @@ Every list belongs to the group that publishes it. Corrections belong on the gro
 ## Layout
 | Path | What |
 |---|---|
-| `sources/` | Which lists to read (`sources.json` hand-kept, `aa_sources.json` generated from aa.org's directory, `copy_sources.json` public-page copies, `extra_sources.json` sheets and calendars), hand-entered groups, phone lines, known addresses |
+| `sources/` | Which lists to read (`sources.json` hand-kept, `aa_sources.json` generated from aa.org's directory, `copy_sources.json` public-page copies, `extra_sources.json` sheets, calendars, directories and lists an organization sent us, like `lifering_meetings.json`), hand-entered groups, phone lines, known addresses |
 | `tools/` | `find_public_pages.py` (which restricted lists have a readable public page) and `make_copy_sources.py` (writes `copy_sources.json` and looks up its addresses from a home connection) |
 | `builder/build.py` | The daily build (Python standard library only) |
 | `.github/workflows/daily.yml` | Runs the build at about 4 AM Pacific and publishes to GitHub Pages |
