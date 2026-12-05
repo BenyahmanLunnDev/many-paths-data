@@ -158,18 +158,26 @@ class DueTest(unittest.TestCase):
 
     def test_weekly_copies_wait_for_their_weekday(self):
         import datetime as dt
-        now = dt.datetime.now(dt.timezone.utc)
-        eight_days = {"status": "ok", "fetchedAt": (now - dt.timedelta(days=8)).isoformat()}
-        two_days = {"status": "ok", "fetchedAt": (now - dt.timedelta(days=2)).isoformat()}
-        fifteen = {"status": "ok", "fetchedAt": (now - dt.timedelta(days=15)).isoformat()}
-        monday, tuesday = dt.date(2026, 10, 19), dt.date(2026, 10, 20)
-        weekly = {"refreshDays": 7, "weekday": 0}
-        self.assertTrue(build.due(weekly, eight_days, monday))
-        self.assertFalse(build.due(weekly, eight_days, tuesday))
-        self.assertFalse(build.due(weekly, two_days, monday))
-        self.assertTrue(build.due(weekly, fifteen, tuesday))  # never left stale for long
+
+        def copied(day, hour=12):  # a copy made on that day of October 2026, at that hour UTC
+            return {"status": "ok", "fetchedAt": dt.datetime(2026, 10, day, hour, tzinfo=dt.timezone.utc).isoformat()}
+
+        sunday, monday, tuesday = dt.date(2026, 10, 18), dt.date(2026, 10, 19), dt.date(2026, 10, 20)
+        weekly = {"refreshDays": 7, "weekday": 0}  # Mondays
+        self.assertTrue(build.due(weekly, copied(12), monday))
+        # Last Monday's run started at 8 pm and this one in the morning: still due (it used to wait a week).
+        self.assertTrue(build.due(weekly, copied(12, 20), monday))
+        self.assertFalse(build.due(weekly, copied(19, 9), monday))  # already read this morning
+        self.assertFalse(build.due(weekly, copied(12), sunday))  # waits for its Monday
+        self.assertFalse(build.due(weekly, copied(19), tuesday))
+        self.assertTrue(build.due(weekly, copied(12), tuesday))  # Monday's run was missed: read the next day
+        self.assertTrue(build.due(weekly, copied(14), monday))  # first copied midweek: back on Mondays
         self.assertTrue(build.due(weekly, {}, tuesday))  # never copied yet
-        self.assertTrue(build.due({"refreshDays": 1}, two_days, tuesday))
+        self.assertTrue(build.due(weekly, {"status": "previous", "fetchedAt": copied(19)["fetchedAt"]}, tuesday))
+        now = dt.datetime.now(dt.timezone.utc)
+        two_days = {"status": "ok", "fetchedAt": (now - dt.timedelta(days=2)).isoformat()}
+        self.assertTrue(build.due({"refreshDays": 1}, two_days))
+        self.assertFalse(build.due({"refreshDays": 7}, two_days))
 
 
 class PublicPageTest(unittest.TestCase):

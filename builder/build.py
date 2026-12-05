@@ -105,15 +105,19 @@ def due(source, old, today=None):
     """Whether a page or sheet copied before should be read again today."""
     if old.get("status") != "ok":
         return True
-    age = age_days(old.get("fetchedAt"))
-    days = source.get("refreshDays", 1)
-    if age < days - 0.1:
-        return False
-    # Weekly copies each have their own weekday, so no single morning reads them all.
     weekday = source.get("weekday")
     if weekday is None:
+        return age_days(old.get("fetchedAt")) >= source.get("refreshDays", 1) - 0.1
+    # Weekly copies each have their own weekday, so no single morning reads them all. A copy is due
+    # when it was last made before the latest such weekday: on the day itself, whatever hour last
+    # week's run happened to start, or the next morning if that day's run was missed. (Counting
+    # hours instead skipped a copy for a whole extra week when this week's run started earlier.)
+    try:
+        fetched = dt.datetime.fromisoformat(old["fetchedAt"]).astimezone(dt.timezone.utc).date()
+    except (KeyError, TypeError, ValueError):
         return True
-    return (today or dt.date.today()).weekday() == weekday or age >= days + 6.9
+    today = today or dt.datetime.now(dt.timezone.utc).date()
+    return fetched < today - dt.timedelta(days=(today.weekday() - weekday) % 7)
 
 
 def build_extra(source, cache):
