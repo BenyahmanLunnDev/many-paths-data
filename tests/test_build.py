@@ -1,3 +1,4 @@
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -148,6 +149,22 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         keys = [build.feed_key(s["url"]) for s in sources if s.get("url") and s["kind"] == "TSML"]
         self.assertEqual(len(keys), len(set(keys)), "the same feed is listed twice")
+
+    def test_a_group_that_asked_not_to_be_listed_is_only_linked(self):
+        """Each domain in do_not_list.json keeps a dated link, and nothing else from it is read."""
+        blocked = json.loads((Path(build.ROOT) / "sources/do_not_list.json").read_text(encoding="utf-8"))
+        manual = json.loads((Path(build.ROOT) / "sources/sources.json").read_text(encoding="utf-8"))
+        for d in blocked:
+            links = [s for s in manual if d["domain"] in (s.get("website") or "") and s.get("askedNotToList")]
+            self.assertTrue(links, f"{d['domain']} needs a link marked askedNotToList")
+            self.assertTrue(all(s["kind"] == "LINK" for s in links))
+        hosts = {d["domain"] for d in blocked}
+        for s in build.web_sources():
+            if s["kind"] != "LINK":
+                self.assertFalse(any(h in (s.get("url") or "") for h in hosts), s["id"])
+        for s in manual:
+            if s.get("askedNotToList"):
+                self.assertRegex(s["askedNotToList"], r"^\d{4}-\d{2}-\d{2}$")
 
     def test_no_keys_in_the_repo(self):
         text = "".join(p.read_text(encoding="utf-8") for p in (Path(build.ROOT) / "sources").glob("*.json"))

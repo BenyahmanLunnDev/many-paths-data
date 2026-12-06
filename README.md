@@ -20,6 +20,12 @@ does with your list, and how to share a key, send corrections or be removed. Or 
 - **A restricted feed is never read** without the group's permission (a sharing key in the `SOURCE_KEYS` secret).
 - Many AA lists are "restricted" only because that's the 12 Step Meeting List plugin's default. For those, the group's **public meetings page** (what any visitor sees) is copied about once a week, each list on its own weekday, if the site's robots.txt allows it. The apps show these as "copied from their website on <date>" with a link back, and a copy is replaced by the group's own feed if it shares a key, or removed if the group asks. See `sources/copy_sources.json`.
 - Sites that block automated requests aren't worked around; the app reads them directly instead.
+- **A group that asks not to be listed is taken off, and that's said openly.** Its domain goes in
+  `sources/do_not_list.json` (nothing from it is read or copied after that), and its entry in `sources/sources.json`
+  becomes a plain link with `"askedNotToList": "<date>"`. In that area the apps then say the group asked not to be
+  listed and link to its own list, so nobody thinks it was overlooked. The
+  [What's new page](https://manypathsmeetings.com/changes/#not-listed) lists every such request with its date. A group
+  that declines to share its list is handled the same way.
 - Each record is trimmed to the fields the app uses. Contact names, emails and phones, edit links, authors, payment handles
   and feedback emails are dropped. Youth meetings from family groups (Alateen, Narateen) are never listed, and Al-Anon
   and Nar-Anon online passcodes are taken out of links and notes.
