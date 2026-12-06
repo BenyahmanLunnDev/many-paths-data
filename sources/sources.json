@@ -542,16 +542,16 @@
     "note": "Their list isn't shared in the format apps can read, so Many Paths links to it instead."
   },
   {
-    "id": "link-aa-myrtle-beach",
-    "name": "Grand Strand Intergroup (AA)",
+    "id": "aa-aamyrtlebeach-org",
+    "name": "Grand Strand Intergroup",
     "fellowship": "AA",
-    "kind": "LINK",
-    "website": "http://www.aamyrtlebeach.org",
+    "kind": "TSML",
+    "url": "https://aamyrtlebeach.org/wp-admin/admin-ajax.php?action=meetings",
+    "website": "https://aamyrtlebeach.org",
     "area": "Myrtle Beach, SC",
     "centerLat": 33.6954,
     "centerLng": -78.8802,
-    "radiusMiles": 40,
-    "note": "Their list isn't shared in the format apps can read, so Many Paths links to it instead."
+    "radiusMiles": 40
   },
   {
     "id": "link-aa-sw-missouri",
