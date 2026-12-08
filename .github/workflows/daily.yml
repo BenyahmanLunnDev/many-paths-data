@@ -49,7 +49,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add status/latest.json
           git diff --cached --quiet || git commit -m "Daily status $(date -u +%F)"
-          git pull --rebase --quiet origin main   # in case code was pushed while this ran
+          # In case code was pushed while this ran. If another run saved a status meanwhile (runs
+          # queue, but each checks out main as it was when it was started), this run's is newer.
+          git pull --rebase -X theirs --quiet origin main
           git push
       - uses: actions/upload-pages-artifact@v3
         with:
