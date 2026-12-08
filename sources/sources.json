@@ -316,17 +316,17 @@
     "note": "Read daily from the area's public Google Calendar by many-paths-data."
   },
   {
-    "id": "aa-idaho18",
+    "id": "link-aa-idaho18",
     "name": "AA Idaho Area 18",
     "fellowship": "AA",
-    "kind": "TSML",
-    "url": "https://idahoarea18aa.org/wp-admin/admin-ajax.php?action=meetings",
+    "kind": "LINK",
     "website": "https://idahoarea18aa.org/meetings/",
     "area": "Idaho",
-    "centerLat": 44.4,
-    "centerLng": -114.6,
-    "radiusMiles": 300,
-    "restricted": true
+    "centerLat": 43.615,
+    "centerLng": -114.713,
+    "radiusMiles": 150,
+    "note": "Idaho Area 18 isn't taking part in Many Paths at this time; its meetings are on its own website.",
+    "askedNotToList": "2026-12-07"
   },
   {
     "id": "aa-wyomingaa-org",
