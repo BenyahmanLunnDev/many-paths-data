@@ -8,5 +8,13 @@
     "domain": "idahoarea18aa.org",
     "since": "2026-12-07",
     "why": "Asked to share its restricted meeting feed, Idaho Area 18 (AA) said it can't take part at this time."
+  },
+  {
+    "domain": "naranonontario.com",
+    "since": "2026-12-07",
+    "why": "Nar-Anon's Ontario Region asked to be removed while its World Service Outreach Committee reviews Many Paths.",
+    "emptyFeeds": [
+      "naranon-naranonontario-com"
+    ]
   }
 ]

@@ -496,6 +496,13 @@ def main():
     (out / "v1/geocode-cache.json").write_text(json.dumps(cache, separators=(",", ":")), encoding="utf-8")
     sources = sources + extras  # so the status page names them
 
+    # App versions from before a group asked not to be listed still have its list built in, and
+    # read its copy here. An empty copy means they show none of its meetings until they update
+    # (a missing one would leave them showing their last saved copy).
+    for d in json.loads((ROOT / "sources/do_not_list.json").read_text(encoding="utf-8")):
+        for sid in d.get("emptyFeeds", []):
+            (out / f"v1/feeds/{sid}.json").write_text("[]", encoding="utf-8")
+
     if not args.only or "na" in only:
         statuses["na"] = build_na(out)
 

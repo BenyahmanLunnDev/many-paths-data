@@ -263,17 +263,17 @@
     "note": "Adult Al-Anon meetings shared openly by the Area or district. Teen meetings are never listed, and online passcodes stay on its own pages: open the listing to get one."
   },
   {
-    "id": "naranon-naranonontario-com",
+    "id": "link-naranon-ontario",
     "name": "Nar-Anon Family Groups of Ontario",
     "fellowship": "NARANON",
-    "kind": "TSML",
-    "url": "https://naranonontario.com/wp-admin/admin-ajax.php?action=meetings",
+    "kind": "LINK",
     "website": "https://naranonontario.com/meetings/",
-    "area": "Ontario, Canada and Online",
+    "area": "Ontario, Canada",
     "centerLat": 43.649,
     "centerLng": -80.251,
     "radiusMiles": 228.0,
-    "note": "Adult Nar-Anon meetings shared openly by the region. Teen meetings are never listed, and online passcodes stay on its own pages: open the listing to get one."
+    "note": "Nar-Anon's Ontario Region asked to be taken off while its World Service committee reviews Many Paths; its meetings are on its own website.",
+    "askedNotToList": "2026-12-07"
   },
   {
     "id": "aa-eviaa",

@@ -165,6 +165,10 @@ class BuildTest(unittest.TestCase):
         for s in manual:
             if s.get("askedNotToList"):
                 self.assertRegex(s["askedNotToList"], r"^\d{4}-\d{2}-\d{2}$")
+        # An emptied copy (for older apps) is never also a list that's still read.
+        read = {s["id"] for s in build.web_sources() if s["kind"] != "LINK"}
+        for d in blocked:
+            self.assertFalse(read & set(d.get("emptyFeeds", [])), d["domain"])
 
     def test_no_keys_in_the_repo(self):
         text = "".join(p.read_text(encoding="utf-8") for p in (Path(build.ROOT) / "sources").glob("*.json"))
