@@ -225,3 +225,65 @@ class PublicPageTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReportsTest(unittest.TestCase):
+    """A meeting someone found not meeting carries a dated note until its listing changes or it expires."""
+
+    def setUp(self):
+        import tempfile
+        import reports
+        self.reports = reports
+        self.dir = Path(tempfile.mkdtemp())
+        self.meeting = {"id": "back-to-basics", "name": "Back to Basics", "day": 2, "time": "18:00",
+                        "location": "Club", "types": ["O", "B"], "updated": "2026-12-05"}
+        self.other = {"id": "other", "name": "Other", "day": 2, "time": "19:00"}
+        self.write([self.meeting, self.other])
+        self.entry = reports.new_report(self.meeting, "aa-x", "2026-12-08", "On hold for now.", reported="2026-12-09")
+
+    def write(self, data):
+        (self.dir / "aa-x.json").write_text(json.dumps(data), encoding="utf-8")
+
+    def read(self):
+        return json.loads((self.dir / "aa-x.json").read_text(encoding="utf-8"))
+
+    def test_a_report_is_attached_to_its_meeting_only(self):
+        import datetime as dt
+        status = self.reports.apply(self.dir, [self.entry], dt.date(2026, 12, 9))
+        first, second = self.read()
+        self.assertEqual(first["report"], {"date": "2026-12-08", "reported": "2026-12-09", "note": "On hold for now."})
+        self.assertNotIn("report", second)
+        self.assertEqual(status, {"aa-x:back-to-basics:2026-12-08": "shown"})
+
+    def test_it_comes_off_when_the_listing_changes(self):
+        import datetime as dt
+        self.write([dict(self.meeting, notes="On hold until February", report={"date": "2026-12-08"}), self.other])
+        status = self.reports.apply(self.dir, [self.entry], dt.date(2026, 12, 20))
+        self.assertNotIn("report", self.read()[0])
+        self.assertEqual(status["aa-x:back-to-basics:2026-12-08"], "listing changed")
+
+    def test_a_new_copy_date_or_type_order_is_not_a_change(self):
+        import datetime as dt
+        self.write([dict(self.meeting, updated="2026-12-12", types=["B", "O"])])
+        self.reports.apply(self.dir, [self.entry], dt.date(2026, 12, 12))
+        self.assertIn("report", self.read()[0])
+
+    def test_it_expires_after_four_weeks(self):
+        import datetime as dt
+        self.assertEqual(self.entry["expires"], "2027-01-05")
+        self.write([dict(self.meeting, report={"date": "2026-12-08"})])
+        status = self.reports.apply(self.dir, [self.entry], dt.date(2027, 1, 6))
+        self.assertNotIn("report", self.read()[0])
+        self.assertEqual(status["aa-x:back-to-basics:2026-12-08"], "expired")
+
+    def test_the_reports_file_is_well_formed(self):
+        told = json.loads((Path(build.ROOT) / "sources/meeting_reports.json").read_text(encoding="utf-8"))
+        ids = [self.reports.report_id(r) for r in told]
+        self.assertEqual(len(ids), len(set(ids)))
+        for r in told:
+            for k in ("source", "meeting", "name", "date", "reported", "expires", "fingerprint"):
+                self.assertTrue(r.get(k), f"{k} missing in {r}")
+            for k in ("date", "reported", "expires"):
+                self.assertRegex(r[k], r"^\d{4}-\d{2}-\d{2}$")
+            self.assertLessEqual(r["date"], r["reported"])
+            self.assertLessEqual(len(r.get("note", "")), 120, "keep notes short and about the meeting")

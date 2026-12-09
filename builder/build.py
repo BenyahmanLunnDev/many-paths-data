@@ -7,6 +7,7 @@ and writes a static site that GitHub Pages serves:
     v1/feeds/<source id>.json   one list, trimmed
     v1/manifest.json            what was fetched, when, and what failed
     v1/curated_meetings.json    hand-entered groups (Restored Connections, ...)
+                                (a meeting someone found not meeting carries a dated "report"; see reports.py)
     v1/helplines.json, v1/aa_helplines.json
     v1/sources.json, v1/places.json  what the web version reads to pick lists and find towns
     v1/na/index.json, v1/na/<lat>_<lng>.json  NA meetings in one-degree map squares, from the
@@ -37,6 +38,7 @@ from pathlib import Path
 
 import extra
 import places
+import reports
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = os.environ.get("PAGES_BASE", "https://benyahmanlunndev.github.io/many-paths-data/")
@@ -513,6 +515,10 @@ def main():
     for name in ("curated_meetings.json", "helplines.json", "aa_helplines.json"):
         shutil.copy(ROOT / "sources" / name, out / "v1" / name)
 
+    # Meetings someone found not meeting: a dated note on the meeting until its list changes or it expires.
+    told = json.loads((ROOT / "sources/meeting_reports.json").read_text(encoding="utf-8"))
+    report_status = reports.apply(out / "v1/feeds", told)
+
     # For the web version: every list it can show, and the towns and ZIP codes it can
     # search without sending what someone typed to a lookup service.
     (out / "v1/sources.json").write_text(
@@ -527,7 +533,8 @@ def main():
 
     counts = {k: sum(1 for s in statuses.values() if s["status"] == k) for k in ("ok", "previous", "failed")}
     counts["meetings"] = sum(s.get("count", 0) for s in statuses.values())
-    manifest = {"version": 1, "generatedAt": now(), "counts": counts, "sources": statuses, "watched": watched}
+    manifest = {"version": 1, "generatedAt": now(), "counts": counts, "sources": statuses, "watched": watched,
+                "reports": report_status}
     (out / "v1/manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     write_index(out / "index.html", manifest, sources)
     # Static pages, like the app's privacy policy, are served at the site root.
