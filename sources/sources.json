@@ -272,7 +272,7 @@
     "centerLat": 43.649,
     "centerLng": -80.251,
     "radiusMiles": 228.0,
-    "note": "Nar-Anon's Ontario Region asked to be taken off while its World Service committee reviews Many Paths; its meetings are on its own website.",
+    "note": "Nar-Anon's Ontario Region asked Many Paths to link to its own meeting list, rather than show its meetings, while Nar-Anon's World Service committee reviews Many Paths.",
     "askedNotToList": "2026-12-07"
   },
   {
@@ -327,6 +327,19 @@
     "radiusMiles": 150,
     "note": "Idaho Area 18 isn't taking part in Many Paths at this time; its meetings are on its own website.",
     "askedNotToList": "2026-12-07"
+  },
+  {
+    "id": "link-aa-austin",
+    "name": "AA Hill Country Intergroup",
+    "fellowship": "AA",
+    "kind": "LINK",
+    "website": "https://austinaa.org/meetings/",
+    "area": "Austin and the Texas Hill Country",
+    "centerLat": 30.267,
+    "centerLng": -97.743,
+    "radiusMiles": 60,
+    "note": "Hill Country Intergroup chose not to take part in Many Paths; its meetings are on its own website.",
+    "askedNotToList": "2026-12-08"
   },
   {
     "id": "aa-wyomingaa-org",
