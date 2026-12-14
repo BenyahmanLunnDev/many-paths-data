@@ -140,5 +140,18 @@
     "website": "https://meetings.lifering.org/meetings/",
     "area": "Online, plus in-person meetings in CA, CO, IL, MI, OH and more",
     "note": "LifeRing's own list of its meetings, shared with Many Paths by LifeRing."
+  },
+  {
+    "id": "aa-ladistrict4-org",
+    "name": "Northeast Louisiana District 4",
+    "fellowship": "AA",
+    "kind": "TSML",
+    "url": "https://benyahmanlunndev.github.io/many-paths-data/v1/feeds/aa-ladistrict4-org.json",
+    "website": "https://ladistrict4.org/meetings",
+    "area": "Monroe, LA",
+    "centerLat": 32.516,
+    "centerLng": -92.107,
+    "radiusMiles": 68.0,
+    "note": "Read daily from the group's public Google Sheet by many-paths-data."
   }
 ]

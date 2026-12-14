@@ -2093,18 +2093,6 @@
   "radiusMiles": 54.0
  },
  {
-  "id": "aa-ladistrict4-org",
-  "name": "Northeast Louisiana District 4",
-  "fellowship": "AA",
-  "kind": "TSML",
-  "url": "https://ladistrict4.org/wp-admin/admin-ajax.php?action=meetings",
-  "website": "https://ladistrict4.org/",
-  "area": "Monroe, LA",
-  "centerLat": 32.516,
-  "centerLng": -92.107,
-  "radiusMiles": 68.0
- },
- {
   "id": "aa-aaboston-org",
   "name": "Boston Central Service",
   "fellowship": "AA",
