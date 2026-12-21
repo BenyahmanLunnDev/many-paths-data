@@ -138,6 +138,8 @@ def from_tribe(e, host, source):
     about = plain(e.get("description"))
     if about.lower().startswith(title.lower()):
         about = about[len(title):].strip(" -–:,;")
+    if " " not in about and len(about) > 12:
+        about = ""  # a file name ("EYFChristmasAlcathonDec2026"), not words
     event = {
         "id": f"{host}/{e.get('id')}",
         "title": title,

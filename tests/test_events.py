@@ -60,6 +60,9 @@ class EventsTest(unittest.TestCase):
                             "Email: Venue Glenmore Inn 1000 Glenmore Ct + Google Map")
         self.assertNotIn("Pat", card)
         self.assertIn("Venue Glenmore Inn", card)
+        named = events.from_tribe(tribe("Christmas Alkathon", description="<img alt=''>EYFChristmasAlcathonDec2026"),
+                                  "example.org", SOURCE)
+        self.assertIsNone(named["about"])
         self.assertEqual(e["address"], "1 Main St, Example, CA 95814")
         self.assertEqual(e["start"], "2026-12-24T18:00")
         self.assertEqual(e["endUtc"], "2026-12-26T02:00:00Z")
