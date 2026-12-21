@@ -525,27 +525,6 @@
   "decision": "Turned on 2026-10-20 by the project owner for restricted AA lists with a readable public page, as with EVI: copied weekly, dated, linked; replaced by the group's feed if it shares a key, removed if it asks."
  },
  {
-  "id": "aa-aa-marquettecounty-org-public",
-  "name": "Dist. 18 Answering Service",
-  "fellowship": "AA",
-  "kind": "TSML",
-  "url": "https://benyahmanlunndev.github.io/many-paths-data/v1/feeds/aa-aa-marquettecounty-org-public.json",
-  "website": "https://aa-marquettecounty.org/meetings/",
-  "area": "Marquette, MI",
-  "centerLat": 46.544,
-  "centerLng": -87.395,
-  "radiusMiles": 50,
-  "copyOf": "aa-aa-marquettecounty-org",
-  "type": "tsml_page",
-  "page": "https://aa-marquettecounty.org/meetings/?tsml-day=any",
-  "state": "MI",
-  "details": "online",
-  "refreshDays": 7,
-  "weekday": 0,
-  "enabled": true,
-  "decision": "Turned on 2026-10-20 by the project owner for restricted AA lists with a readable public page, as with EVI: copied weekly, dated, linked; replaced by the group's feed if it shares a key, removed if it asks."
- },
- {
   "id": "aa-aancmco-org-public",
   "name": "NC Mountain Central Office",
   "fellowship": "AA",

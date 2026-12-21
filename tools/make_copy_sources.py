@@ -39,9 +39,14 @@ def main():
     out_path = ROOT / "sources/copy_sources.json"
     existing = {e["copyOf"]: e for e in json.loads(out_path.read_text(encoding="utf-8"))} if out_path.exists() else {}
     refresh = "--refresh" in sys.argv
+    # Groups that asked not to be listed (sources/do_not_list.json) are never copied again.
+    blocked = {d["domain"] for d in json.loads((ROOT / "sources/do_not_list.json").read_text(encoding="utf-8"))}
     entries, addresses, counts = [], {}, {}
     for f in found:
         if f["status"] != "readable" or f.get("rows", 0) < MIN_ROWS or f["id"] in SKIP:
+            continue
+        host = f["root"].split("://")[-1].split("/")[0].lower().removeprefix("www.")
+        if any(host == d or host.endswith("." + d) for d in blocked):
             continue
         if f["id"] in existing and not refresh:
             entries.append(existing[f["id"]])  # copied before; its addresses are already known

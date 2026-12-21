@@ -21,5 +21,13 @@
     "domain": "austinaa.org",
     "since": "2026-12-08",
     "why": "Asked to share its restricted meeting feed, Hill Country Intergroup (AA, Austin) said it isn't interested."
+  },
+  {
+    "domain": "aa-marquettecounty.org",
+    "since": "2026-12-06",
+    "why": "Asked about its meeting feed (share it, or be taken off), AA District 18 in Marquette County, Michigan, said it has to respectfully decline.",
+    "emptyFeeds": [
+      "aa-aa-marquettecounty-org-public"
+    ]
   }
 ]

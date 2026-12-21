@@ -342,6 +342,19 @@
     "askedNotToList": "2026-12-08"
   },
   {
+    "id": "link-aa-marquette",
+    "name": "AA Marquette County (District 18)",
+    "fellowship": "AA",
+    "kind": "LINK",
+    "website": "https://aa-marquettecounty.org/meetings/",
+    "area": "Marquette County, MI",
+    "centerLat": 46.544,
+    "centerLng": -87.395,
+    "radiusMiles": 50,
+    "note": "AA District 18 (Marquette County) declined to take part in Many Paths; its meetings are on its own website.",
+    "askedNotToList": "2026-12-06"
+  },
+  {
     "id": "aa-wyomingaa-org",
     "name": "AA Area 76: Wyoming",
     "fellowship": "AA",

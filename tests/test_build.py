@@ -169,6 +169,10 @@ class BuildTest(unittest.TestCase):
         read = {s["id"] for s in build.web_sources() if s["kind"] != "LINK"}
         for d in blocked:
             self.assertFalse(read & set(d.get("emptyFeeds", [])), d["domain"])
+        # Nor is its public page still copied (copies are read from the mirror, so the url check above misses them).
+        copies = json.loads((Path(build.ROOT) / "sources/copy_sources.json").read_text(encoding="utf-8"))
+        for s in copies:
+            self.assertFalse(any(h in (s.get("website") or "") + (s.get("page") or "") for h in hosts), s["id"])
 
     def test_no_keys_in_the_repo(self):
         text = "".join(p.read_text(encoding="utf-8") for p in (Path(build.ROOT) / "sources").glob("*.json"))
