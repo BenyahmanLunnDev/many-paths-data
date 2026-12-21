@@ -10,6 +10,7 @@ and writes a static site that GitHub Pages serves:
                                 (a meeting someone found not meeting carries a dated "report"; see reports.py)
     v1/helplines.json, v1/aa_helplines.json
     v1/sources.json, v1/places.json  what the web version reads to pick lists and find towns
+    v1/events.json              holiday events from list owners' public calendars (see events.py)
     v1/na/index.json, v1/na/<lat>_<lng>.json  NA meetings in one-degree map squares, from the
                                 BMLT aggregator's daily export (the apps load the squares near them)
     index.html                  a readable status page
@@ -36,6 +37,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+import events
 import extra
 import places
 import reports
@@ -495,6 +497,19 @@ def main():
             if data is not None:
                 (out / f"v1/feeds/{source['id']}.json").write_text(
                     json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # Holiday events (alkathons, potlucks, parties) from the same websites' public event calendars.
+    event_status = None
+    if not args.only or "events" in only:
+        blocked = {d["domain"] for d in json.loads((ROOT / "sources/do_not_list.json").read_text(encoding="utf-8"))}
+        curated_events = json.loads((ROOT / "sources/curated_events.json").read_text(encoding="utf-8"))
+        everything = sources + [s for name in ("extra_sources.json", "copy_sources.json")
+                                for s in json.loads((ROOT / "sources" / name).read_text(encoding="utf-8"))
+                                if s.get("enabled", True)]
+        doc, event_status = events.build(everything, blocked, curated_events, cache, UA, get_json,
+                                         workers=args.workers)
+        doc["generatedAt"] = now()
+        (out / "v1/events.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")),
+                                            encoding="utf-8")
     (out / "v1/geocode-cache.json").write_text(json.dumps(cache, separators=(",", ":")), encoding="utf-8")
     sources = sources + extras  # so the status page names them
 
@@ -535,6 +550,8 @@ def main():
     counts["meetings"] = sum(s.get("count", 0) for s in statuses.values())
     manifest = {"version": 1, "generatedAt": now(), "counts": counts, "sources": statuses, "watched": watched,
                 "reports": report_status}
+    if event_status:
+        manifest["events"] = event_status
     (out / "v1/manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     write_index(out / "index.html", manifest, sources)
     # Static pages, like the app's privacy policy, are served at the site root.
