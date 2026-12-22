@@ -1,145 +1,137 @@
 {
  "version": 1,
- "generatedAt": "2026-12-21T20:30:11+00:00",
+ "generatedAt": "2026-12-22T18:07:36+00:00",
  "counts": {
-  "ok": 228,
-  "previous": 100,
+  "ok": 323,
+  "previous": 5,
   "failed": 0,
-  "meetings": 172934
+  "meetings": 172908
  },
  "sources": {
   "na-online": {
-   "status": "previous",
-   "count": 2981,
-   "fetchedAt": "2026-12-21T19:33:29+00:00",
-   "error": "HTTP 403"
+   "status": "ok",
+   "count": 2980,
+   "fetchedAt": "2026-12-22T18:03:36+00:00"
   },
   "refuge": {
    "status": "ok",
    "count": 234,
-   "fetchedAt": "2026-12-21T20:20:15+00:00"
+   "fetchedAt": "2026-12-22T18:03:35+00:00"
   },
   "dharma": {
    "status": "ok",
-   "count": 971,
-   "fetchedAt": "2026-12-21T20:20:20+00:00"
+   "count": 973,
+   "fetchedAt": "2026-12-22T18:03:35+00:00"
   },
   "buddhist-recovery-network": {
-   "status": "previous",
+   "status": "ok",
    "count": 85,
-   "fetchedAt": "2026-12-21T19:33:27+00:00",
-   "error": "<urlopen error [Errno 101] Network is unreachable>"
+   "fetchedAt": "2026-12-22T18:03:35+00:00"
   },
   "ca-ca-on-org": {
    "status": "ok",
    "count": 147,
-   "fetchedAt": "2026-12-21T20:20:17+00:00"
+   "fetchedAt": "2026-12-22T18:03:39+00:00"
   },
   "ca-ca-scta-org": {
    "status": "ok",
    "count": 33,
-   "fetchedAt": "2026-12-21T20:20:15+00:00"
+   "fetchedAt": "2026-12-22T18:03:35+00:00"
   },
   "ca-georgiaca-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 29,
-   "fetchedAt": "2026-12-21T19:33:29+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:03:38+00:00"
   },
   "oa-oasv-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 30,
-   "fetchedAt": "2026-12-21T19:33:28+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:03:36+00:00"
   },
   "oa-oa-tricounty-org": {
    "status": "ok",
    "count": 11,
-   "fetchedAt": "2026-12-21T20:20:17+00:00"
+   "fetchedAt": "2026-12-22T18:03:36+00:00"
   },
   "coda-codacanada-ca": {
-   "status": "previous",
+   "status": "ok",
    "count": 84,
-   "fetchedAt": "2026-12-21T19:33:29+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:03:36+00:00"
   },
   "slaa-slaagroups-org": {
    "status": "ok",
    "count": 244,
-   "fetchedAt": "2026-12-21T20:20:17+00:00"
+   "fetchedAt": "2026-12-22T18:03:38+00:00"
   },
   "aa-online-intergroup": {
    "status": "ok",
    "count": 7968,
-   "fetchedAt": "2026-12-21T20:20:16+00:00"
+   "fetchedAt": "2026-12-22T18:03:37+00:00"
   },
   "cma": {
    "status": "ok",
    "count": 874,
-   "fetchedAt": "2026-12-21T20:20:20+00:00"
+   "fetchedAt": "2026-12-22T18:03:39+00:00"
   },
   "alanon-pa-al-anon-org": {
    "status": "ok",
    "count": 388,
-   "fetchedAt": "2026-12-21T20:20:20+00:00"
+   "fetchedAt": "2026-12-22T18:03:38+00:00"
   },
   "alanon-ga-al-anon-org": {
    "status": "ok",
    "count": 287,
-   "fetchedAt": "2026-12-21T20:20:18+00:00"
+   "fetchedAt": "2026-12-22T18:03:38+00:00"
   },
   "alanon-district23alanon-org": {
    "status": "ok",
    "count": 32,
-   "fetchedAt": "2026-12-21T20:20:18+00:00"
+   "fetchedAt": "2026-12-22T18:03:38+00:00"
   },
   "alanon-alanonla-org": {
    "status": "ok",
-   "count": 347,
-   "fetchedAt": "2026-12-21T20:20:19+00:00"
+   "count": 346,
+   "fetchedAt": "2026-12-22T18:03:39+00:00"
   },
   "alanon-al-anon-alateen-on-ca": {
    "status": "ok",
    "count": 278,
-   "fetchedAt": "2026-12-21T20:20:19+00:00"
+   "fetchedAt": "2026-12-22T18:03:39+00:00"
   },
   "alanon-mnsa-afg-org": {
    "status": "ok",
    "count": 312,
-   "fetchedAt": "2026-12-21T20:20:21+00:00"
+   "fetchedAt": "2026-12-22T18:03:40+00:00"
   },
   "alanon-northjerseyal-anon-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 253,
-   "fetchedAt": "2026-12-21T19:33:33+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:03:41+00:00"
   },
   "alanon-al-anonbythebay-org": {
    "status": "ok",
    "count": 37,
-   "fetchedAt": "2026-12-21T20:20:20+00:00"
+   "fetchedAt": "2026-12-22T18:03:39+00:00"
   },
   "aa-wyomingaa-org": {
-   "status": "previous",
-   "count": 390,
-   "fetchedAt": "2026-12-21T19:33:32+00:00",
-   "error": "HTTP 403"
+   "status": "ok",
+   "count": 389,
+   "fetchedAt": "2026-12-22T18:03:41+00:00"
   },
   "aa-aacolumbia-org": {
    "status": "ok",
    "count": 401,
-   "fetchedAt": "2026-12-21T20:20:20+00:00"
+   "fetchedAt": "2026-12-22T18:03:39+00:00"
   },
   "aa-centralalaa-org": {
    "status": "ok",
    "count": 95,
-   "fetchedAt": "2026-12-21T20:20:21+00:00"
+   "fetchedAt": "2026-12-22T18:03:40+00:00"
   },
   "aa-aa6wv-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 34,
-   "fetchedAt": "2026-12-21T19:33:33+00:00",
-   "error": "<urlopen error [Errno 111] Connection refused>"
+   "fetchedAt": "2026-12-22T18:03:42+00:00"
   },
   "aa-temeculacentraloffice-org": {
    "status": "previous",
@@ -148,166 +140,154 @@
    "error": "HTTP 403"
   },
   "aa-aa52centraloffice-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 171,
-   "fetchedAt": "2026-12-21T19:33:33+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:03:41+00:00"
   },
   "aa-district-21-aa-com": {
    "status": "ok",
-   "count": 105,
-   "fetchedAt": "2026-12-21T20:20:21+00:00"
+   "count": 107,
+   "fetchedAt": "2026-12-22T18:03:40+00:00"
   },
   "aa-aahalifax-org": {
    "status": "ok",
    "count": 88,
-   "fetchedAt": "2026-12-21T20:20:21+00:00"
+   "fetchedAt": "2026-12-22T18:03:41+00:00"
   },
   "aa-aadistrict11-ca": {
    "status": "ok",
    "count": 72,
-   "fetchedAt": "2026-12-21T20:20:22+00:00"
+   "fetchedAt": "2026-12-22T18:03:41+00:00"
   },
   "aa-barrieaa-com": {
-   "status": "previous",
+   "status": "ok",
    "count": 60,
-   "fetchedAt": "2026-12-21T19:33:34+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:03:41+00:00"
   },
   "aa-saginawaa-org": {
    "status": "ok",
    "count": 44,
-   "fetchedAt": "2026-12-21T20:20:21+00:00"
+   "fetchedAt": "2026-12-22T18:03:41+00:00"
   },
   "aa-centralwest2district3aa-org": {
    "status": "ok",
    "count": 40,
-   "fetchedAt": "2026-12-21T20:20:24+00:00"
+   "fetchedAt": "2026-12-22T18:03:44+00:00"
   },
   "aa-aachathamkent-com": {
    "status": "ok",
    "count": 28,
-   "fetchedAt": "2026-12-21T20:20:23+00:00"
+   "fetchedAt": "2026-12-22T18:03:43+00:00"
   },
   "aa-aastthomasarea-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 25,
-   "fetchedAt": "2026-12-21T19:33:39+00:00",
-   "error": "<urlopen error [Errno 101] Network is unreachable>"
+   "fetchedAt": "2026-12-22T18:03:47+00:00"
   },
   "aa-aamyrtlebeach-org": {
    "status": "ok",
    "count": 279,
-   "fetchedAt": "2026-12-21T20:20:22+00:00"
+   "fetchedAt": "2026-12-22T18:03:42+00:00"
   },
   "aa-area78-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 1104,
-   "fetchedAt": "2026-12-21T19:33:39+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:03:44+00:00"
   },
   "aa-bcyukonaa-org": {
-   "status": "previous",
-   "count": 1148,
-   "fetchedAt": "2026-12-21T19:33:36+00:00",
-   "error": "HTTP 403"
+   "status": "ok",
+   "count": 1149,
+   "fetchedAt": "2026-12-22T18:03:43+00:00"
   },
   "aa-area83aa-org": {
-   "status": "previous",
-   "count": 1221,
-   "fetchedAt": "2026-12-21T19:33:40+00:00",
-   "error": "HTTP 403"
+   "status": "ok",
+   "count": 1223,
+   "fetchedAt": "2026-12-22T18:03:46+00:00"
   },
   "aa-aamanitoba-org": {
    "status": "ok",
    "count": 417,
-   "fetchedAt": "2026-12-21T20:20:25+00:00"
+   "fetchedAt": "2026-12-22T18:03:44+00:00"
   },
   "aa-area74-org": {
    "status": "ok",
    "count": 176,
-   "fetchedAt": "2026-12-21T20:20:24+00:00"
+   "fetchedAt": "2026-12-22T18:03:44+00:00"
   },
   "aa-nenyaa-org": {
-   "status": "previous",
-   "count": 1366,
-   "fetchedAt": "2026-12-21T19:33:39+00:00",
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "status": "ok",
+   "count": 1365,
+   "fetchedAt": "2026-12-22T18:03:44+00:00"
   },
   "aa-area82aa-org": {
    "status": "ok",
    "count": 202,
-   "fetchedAt": "2026-12-21T20:20:25+00:00"
+   "fetchedAt": "2026-12-22T18:03:47+00:00"
   },
   "aa-aasask-org": {
    "status": "ok",
    "count": 330,
-   "fetchedAt": "2026-12-21T20:20:25+00:00"
+   "fetchedAt": "2026-12-22T18:03:45+00:00"
   },
   "aa-aaregion88-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 165,
-   "fetchedAt": "2026-12-21T19:33:42+00:00",
-   "error": "<urlopen error [Errno 101] Network is unreachable>"
+   "fetchedAt": "2026-12-22T18:03:47+00:00"
   },
   "aa-area02alaska-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 158,
-   "fetchedAt": "2026-12-21T19:33:42+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:03:47+00:00"
   },
   "aa-ct-aa-org": {
    "status": "ok",
    "count": 1913,
-   "fetchedAt": "2026-12-21T20:20:26+00:00"
+   "fetchedAt": "2026-12-22T18:03:46+00:00"
   },
   "aa-aa-iowa-org": {
    "status": "ok",
    "count": 1336,
-   "fetchedAt": "2026-12-21T20:20:38+00:00"
+   "fetchedAt": "2026-12-22T18:03:50+00:00"
   },
   "aa-area22indiana-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 926,
-   "fetchedAt": "2026-12-21T19:33:43+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:03:47+00:00"
   },
   "aa-area23aa-org": {
    "status": "ok",
    "count": 111,
-   "fetchedAt": "2026-12-21T20:20:27+00:00"
+   "fetchedAt": "2026-12-22T18:03:48+00:00"
   },
   "aa-ks-aa-org": {
    "status": "ok",
    "count": 1445,
-   "fetchedAt": "2026-12-21T20:20:27+00:00"
+   "fetchedAt": "2026-12-22T18:03:48+00:00"
   },
   "aa-area26-net": {
    "status": "ok",
    "count": 1367,
-   "fetchedAt": "2026-12-21T20:20:28+00:00"
+   "fetchedAt": "2026-12-22T18:03:49+00:00"
   },
   "aa-cmia32-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 950,
-   "fetchedAt": "2026-12-21T19:33:44+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:03:48+00:00"
   },
   "aa-eamo-org": {
    "status": "ok",
    "count": 1283,
-   "fetchedAt": "2026-12-21T20:20:29+00:00"
+   "fetchedAt": "2026-12-22T18:03:49+00:00"
   },
   "aa-aa-mississippi-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 817,
-   "fetchedAt": "2026-12-21T19:33:46+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:03:49+00:00"
   },
   "aa-area41-org": {
    "status": "ok",
    "count": 1177,
-   "fetchedAt": "2026-12-21T20:20:30+00:00"
+   "fetchedAt": "2026-12-22T18:03:52+00:00"
   },
   "aa-nm-aa-org": {
    "status": "previous",
@@ -318,806 +298,753 @@
   "aa-area55aa-org": {
    "status": "ok",
    "count": 440,
-   "fetchedAt": "2026-12-21T20:20:31+00:00"
+   "fetchedAt": "2026-12-22T18:03:50+00:00"
   },
   "aa-aaoklahoma-org": {
    "status": "ok",
    "count": 1534,
-   "fetchedAt": "2026-12-21T20:20:31+00:00"
+   "fetchedAt": "2026-12-22T18:03:50+00:00"
   },
   "aa-aa-oregon-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 275,
-   "fetchedAt": "2026-12-21T19:33:46+00:00",
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "fetchedAt": "2026-12-22T18:03:50+00:00"
   },
   "aa-area59aa-org": {
    "status": "ok",
    "count": 3279,
-   "fetchedAt": "2026-12-21T20:20:33+00:00"
+   "fetchedAt": "2026-12-22T18:03:51+00:00"
   },
   "aa-wpaarea60-org": {
    "status": "ok",
    "count": 943,
-   "fetchedAt": "2026-12-21T20:20:36+00:00"
+   "fetchedAt": "2026-12-22T18:03:54+00:00"
   },
   "aa-area63aa-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 417,
-   "fetchedAt": "2026-12-21T19:33:48+00:00",
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "fetchedAt": "2026-12-22T18:03:52+00:00"
   },
   "aa-nwta66-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 773,
-   "fetchedAt": "2026-12-21T19:33:48+00:00",
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "fetchedAt": "2026-12-22T18:03:51+00:00"
   },
   "aa-aavirginia-org": {
    "status": "ok",
    "count": 2874,
-   "fetchedAt": "2026-12-21T20:20:46+00:00"
+   "fetchedAt": "2026-12-22T18:03:51+00:00"
   },
   "aa-aavt-org": {
    "status": "ok",
    "count": 522,
-   "fetchedAt": "2026-12-21T20:20:38+00:00"
+   "fetchedAt": "2026-12-22T18:03:52+00:00"
   },
   "aa-area92aa-org": {
    "status": "ok",
    "count": 1125,
-   "fetchedAt": "2026-12-21T20:20:38+00:00"
+   "fetchedAt": "2026-12-22T18:03:52+00:00"
   },
   "aa-vadist15aa-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 58,
-   "fetchedAt": "2026-12-21T19:33:49+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:03:52+00:00"
   },
   "aa-coosavalleyaa-org": {
    "status": "ok",
    "count": 95,
-   "fetchedAt": "2026-12-21T20:20:38+00:00"
+   "fetchedAt": "2026-12-22T18:03:52+00:00"
   },
   "aa-gulfcoastaa-org": {
    "status": "ok",
    "count": 52,
-   "fetchedAt": "2026-12-21T20:20:39+00:00"
+   "fetchedAt": "2026-12-22T18:03:52+00:00"
   },
   "aa-the12traditions-com": {
    "status": "ok",
    "count": 44,
-   "fetchedAt": "2026-12-21T20:20:41+00:00"
+   "fetchedAt": "2026-12-22T18:03:53+00:00"
   },
   "aa-aahuntsvilleal-com": {
-   "status": "previous",
+   "status": "ok",
    "count": 188,
-   "fetchedAt": "2026-12-21T19:33:50+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:03:53+00:00"
   },
   "aa-mobileaa-org": {
    "status": "ok",
    "count": 108,
-   "fetchedAt": "2026-12-21T20:20:40+00:00"
+   "fetchedAt": "2026-12-22T18:03:53+00:00"
   },
   "aa-shoalsaa-org": {
    "status": "ok",
    "count": 113,
-   "fetchedAt": "2026-12-21T20:20:49+00:00"
+   "fetchedAt": "2026-12-22T18:03:56+00:00"
   },
   "aa-aaauburn-org": {
    "status": "ok",
    "count": 55,
-   "fetchedAt": "2026-12-21T20:20:41+00:00"
+   "fetchedAt": "2026-12-22T18:03:53+00:00"
   },
   "aa-aafsig-org": {
    "status": "ok",
    "count": 83,
-   "fetchedAt": "2026-12-21T20:20:43+00:00"
+   "fetchedAt": "2026-12-22T18:03:54+00:00"
   },
   "aa-aawcar-org": {
    "status": "ok",
    "count": 78,
-   "fetchedAt": "2026-12-21T20:20:44+00:00"
+   "fetchedAt": "2026-12-22T18:03:54+00:00"
   },
   "aa-arkansascentraloffice-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 930,
-   "fetchedAt": "2026-12-21T19:33:52+00:00",
-   "error": "HTTP 429"
+   "fetchedAt": "2026-12-22T18:03:53+00:00"
   },
   "aa-nwarkaa-org": {
    "status": "ok",
    "count": 225,
-   "fetchedAt": "2026-12-21T20:20:46+00:00"
+   "fetchedAt": "2026-12-22T18:03:55+00:00"
   },
   "aa-aapinalcounty-org": {
    "status": "ok",
    "count": 71,
-   "fetchedAt": "2026-12-21T20:20:47+00:00"
+   "fetchedAt": "2026-12-22T18:03:55+00:00"
   },
   "aa-centralmountain-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 85,
-   "fetchedAt": "2026-12-21T19:33:53+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:03:55+00:00"
   },
   "aa-flagstaffaa-org": {
    "status": "ok",
    "count": 118,
-   "fetchedAt": "2026-12-21T20:20:47+00:00"
+   "fetchedAt": "2026-12-22T18:03:55+00:00"
   },
   "aa-aamesaaz-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 651,
-   "fetchedAt": "2026-12-21T19:33:53+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:03:55+00:00"
   },
   "aa-aaphoenix-org": {
    "status": "ok",
    "count": 1903,
-   "fetchedAt": "2026-12-21T20:20:48+00:00"
+   "fetchedAt": "2026-12-22T18:03:56+00:00"
   },
   "aa-prescottaa-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 157,
-   "fetchedAt": "2026-12-21T19:33:53+00:00",
-   "error": "<urlopen error [Errno 101] Network is unreachable>"
+   "fetchedAt": "2026-12-22T18:03:55+00:00"
   },
   "aa-aatucson-org": {
    "status": "ok",
-   "count": 519,
-   "fetchedAt": "2026-12-21T20:20:49+00:00"
+   "count": 518,
+   "fetchedAt": "2026-12-22T18:03:55+00:00"
   },
   "aa-aayuma-com": {
    "status": "ok",
    "count": 105,
-   "fetchedAt": "2026-12-21T20:20:52+00:00"
+   "fetchedAt": "2026-12-22T18:03:58+00:00"
   },
   "aa-aasolanosouth-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 107,
-   "fetchedAt": "2026-12-21T19:33:53+00:00",
-   "error": "<urlopen error [Errno 111] Connection refused>"
+   "fetchedAt": "2026-12-22T18:03:56+00:00"
   },
   "aa-aaventuracounty-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 524,
-   "fetchedAt": "2026-12-21T19:33:54+00:00",
-   "error": "HTTP 429"
+   "fetchedAt": "2026-12-22T18:03:56+00:00"
   },
   "aa-aabutte-glenn-org": {
    "status": "ok",
    "count": 157,
-   "fetchedAt": "2026-12-21T20:20:53+00:00"
+   "fetchedAt": "2026-12-22T18:03:59+00:00"
   },
   "aa-aainlandempire-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 999,
-   "fetchedAt": "2026-12-21T19:33:54+00:00",
-   "error": "HTTP 429"
+   "fetchedAt": "2026-12-22T18:03:56+00:00"
   },
   "aa-aadavis-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 156,
-   "fetchedAt": "2026-12-21T19:33:54+00:00",
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "fetchedAt": "2026-12-22T18:03:57+00:00"
   },
   "aa-aa-tulareco-org": {
    "status": "ok",
    "count": 199,
-   "fetchedAt": "2026-12-21T20:20:54+00:00"
+   "fetchedAt": "2026-12-22T18:03:57+00:00"
   },
   "aa-fresnoaa-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 700,
-   "fetchedAt": "2026-12-21T19:33:55+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:03:58+00:00"
   },
   "aa-aanoc-org": {
    "status": "ok",
    "count": 475,
-   "fetchedAt": "2026-12-21T20:20:54+00:00"
+   "fetchedAt": "2026-12-22T18:03:57+00:00"
   },
   "aa-lakecountycaaa-com": {
    "status": "ok",
    "count": 67,
-   "fetchedAt": "2026-12-21T20:20:54+00:00"
+   "fetchedAt": "2026-12-22T18:03:57+00:00"
   },
   "aa-hacoaa-org": {
    "status": "ok",
-   "count": 671,
-   "fetchedAt": "2026-12-21T20:20:55+00:00"
+   "count": 670,
+   "fetchedAt": "2026-12-22T18:03:58+00:00"
   },
   "aa-sloaa-org": {
    "status": "ok",
    "count": 352,
-   "fetchedAt": "2026-12-21T20:20:55+00:00"
+   "fetchedAt": "2026-12-22T18:03:57+00:00"
   },
   "aa-aamonterey-org": {
    "status": "ok",
    "count": 150,
-   "fetchedAt": "2026-12-21T20:20:59+00:00"
+   "fetchedAt": "2026-12-22T18:03:58+00:00"
   },
   "aa-eastbayaa-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 889,
-   "fetchedAt": "2026-12-21T19:33:57+00:00",
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "fetchedAt": "2026-12-22T18:03:58+00:00"
   },
   "aa-aanorcal-org": {
    "status": "ok",
    "count": 177,
-   "fetchedAt": "2026-12-21T20:20:56+00:00"
+   "fetchedAt": "2026-12-22T18:03:58+00:00"
   },
   "aa-aasacramento-org": {
    "status": "ok",
    "count": 1226,
-   "fetchedAt": "2026-12-21T20:20:57+00:00"
+   "fetchedAt": "2026-12-22T18:04:08+00:00"
   },
   "aa-cnia30-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 67,
-   "fetchedAt": "2026-12-21T19:33:58+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:03:59+00:00"
   },
   "aa-aasandiego-org": {
    "status": "ok",
    "count": 1286,
-   "fetchedAt": "2026-12-21T20:21:00+00:00"
+   "fetchedAt": "2026-12-22T18:03:59+00:00"
   },
   "aa-aasfmarin-org": {
    "status": "ok",
    "count": 876,
-   "fetchedAt": "2026-12-21T20:21:00+00:00"
+   "fetchedAt": "2026-12-22T18:03:58+00:00"
   },
   "aa-aasanjose-org": {
    "status": "ok",
    "count": 719,
-   "fetchedAt": "2026-12-21T20:21:00+00:00"
+   "fetchedAt": "2026-12-22T18:03:58+00:00"
   },
   "aa-oc-aa-org": {
    "status": "ok",
    "count": 1909,
-   "fetchedAt": "2026-12-21T20:21:01+00:00"
+   "fetchedAt": "2026-12-22T18:04:00+00:00"
   },
   "aa-aascv-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 155,
-   "fetchedAt": "2026-12-21T19:34:00+00:00",
-   "error": "<urlopen error [Errno 101] Network is unreachable>"
+   "fetchedAt": "2026-12-22T18:04:00+00:00"
   },
   "aa-aaukiah-org": {
    "status": "ok",
    "count": 60,
-   "fetchedAt": "2026-12-21T20:21:05+00:00"
+   "fetchedAt": "2026-12-22T18:04:02+00:00"
   },
   "aa-ncsandiegoaa-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 798,
-   "fetchedAt": "2026-12-21T19:33:59+00:00",
-   "error": "HTTP 429"
+   "fetchedAt": "2026-12-22T18:04:00+00:00"
   },
   "aa-bouldercountyaa-com": {
    "status": "ok",
    "count": 255,
-   "fetchedAt": "2026-12-21T20:21:12+00:00"
+   "fetchedAt": "2026-12-22T18:04:02+00:00"
   },
   "aa-daccaa-org": {
    "status": "ok",
-   "count": 1124,
-   "fetchedAt": "2026-12-21T20:21:13+00:00"
+   "count": 1122,
+   "fetchedAt": "2026-12-22T18:04:01+00:00"
   },
   "aa-nocoaa-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 283,
-   "fetchedAt": "2026-12-21T19:34:01+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:01+00:00"
   },
   "aa-aa-dc-org": {
    "status": "ok",
    "count": 1030,
-   "fetchedAt": "2026-12-21T20:21:15+00:00"
+   "fetchedAt": "2026-12-22T18:04:01+00:00"
   },
   "aa-ndiaa-org": {
    "status": "ok",
    "count": 239,
-   "fetchedAt": "2026-12-21T20:21:16+00:00"
+   "fetchedAt": "2026-12-22T18:04:01+00:00"
   },
   "aa-aainpalmbeach-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 344,
-   "fetchedAt": "2026-12-21T19:34:01+00:00",
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "fetchedAt": "2026-12-22T18:04:02+00:00"
   },
   "aa-leecountyaa-org": {
    "status": "ok",
    "count": 367,
-   "fetchedAt": "2026-12-21T20:21:18+00:00"
+   "fetchedAt": "2026-12-22T18:04:02+00:00"
   },
   "aa-aagainesville-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 175,
-   "fetchedAt": "2026-12-21T19:34:01+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:02+00:00"
   },
   "aa-neflaa-org": {
    "status": "ok",
    "count": 735,
-   "fetchedAt": "2026-12-21T20:21:21+00:00"
+   "fetchedAt": "2026-12-22T18:04:04+00:00"
   },
   "aa-aafloridakeys-org": {
    "status": "ok",
    "count": 96,
-   "fetchedAt": "2026-12-21T20:21:21+00:00"
+   "fetchedAt": "2026-12-22T18:04:02+00:00"
   },
   "aa-osceolacountyintergroup-org": {
    "status": "ok",
    "count": 79,
-   "fetchedAt": "2026-12-21T20:21:22+00:00"
+   "fetchedAt": "2026-12-22T18:04:03+00:00"
   },
   "aa-heartlandintergroup-org": {
    "status": "ok",
    "count": 209,
-   "fetchedAt": "2026-12-21T20:21:23+00:00"
+   "fetchedAt": "2026-12-22T18:04:04+00:00"
   },
   "aa-aapinellas-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 698,
-   "fetchedAt": "2026-12-21T19:34:02+00:00",
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "fetchedAt": "2026-12-22T18:04:03+00:00"
   },
   "aa-miamiaa-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 7,
-   "fetchedAt": "2026-12-21T19:34:03+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:03+00:00"
   },
   "aa-aanaples-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 330,
-   "fetchedAt": "2026-12-21T19:34:03+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:04+00:00"
   },
   "aa-aapasco-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 169,
-   "fetchedAt": "2026-12-21T19:34:03+00:00",
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "fetchedAt": "2026-12-22T18:04:04+00:00"
   },
   "aa-aanorthport-org": {
    "status": "ok",
    "count": 294,
-   "fetchedAt": "2026-12-21T20:21:27+00:00"
+   "fetchedAt": "2026-12-22T18:04:05+00:00"
   },
   "aa-aaocalamarion-org": {
    "status": "ok",
    "count": 168,
-   "fetchedAt": "2026-12-21T20:21:28+00:00"
+   "fetchedAt": "2026-12-22T18:04:05+00:00"
   },
   "aa-aaflagler-org": {
    "status": "ok",
-   "count": 59,
-   "fetchedAt": "2026-12-21T20:21:29+00:00"
+   "count": 58,
+   "fetchedAt": "2026-12-22T18:04:06+00:00"
   },
   "aa-aastlucieintergroup-com": {
    "status": "ok",
    "count": 155,
-   "fetchedAt": "2026-12-21T20:21:29+00:00"
+   "fetchedAt": "2026-12-22T18:04:04+00:00"
   },
   "aa-staugustineaa-org": {
    "status": "ok",
    "count": 80,
-   "fetchedAt": "2026-12-21T20:21:30+00:00"
+   "fetchedAt": "2026-12-22T18:04:06+00:00"
   },
   "aa-aahernando-org": {
    "status": "ok",
    "count": 94,
-   "fetchedAt": "2026-12-21T20:21:32+00:00"
+   "fetchedAt": "2026-12-22T18:04:06+00:00"
   },
   "aa-martincountyaa-org": {
    "status": "ok",
    "count": 148,
-   "fetchedAt": "2026-12-21T20:21:33+00:00"
+   "fetchedAt": "2026-12-22T18:04:08+00:00"
   },
   "aa-atlantaaa-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 1446,
-   "fetchedAt": "2026-12-21T19:34:05+00:00",
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "fetchedAt": "2026-12-22T18:04:06+00:00"
   },
   "aa-savannahaa-com": {
    "status": "ok",
    "count": 162,
-   "fetchedAt": "2026-12-21T20:21:41+00:00"
+   "fetchedAt": "2026-12-22T18:04:11+00:00"
   },
   "aa-easthawaiiaa-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 69,
-   "fetchedAt": "2026-12-21T19:34:05+00:00",
-   "error": "<urlopen error [Errno 101] Network is unreachable>"
+   "fetchedAt": "2026-12-22T18:04:07+00:00"
   },
   "aa-westhawaiiaa-org": {
    "status": "ok",
    "count": 103,
-   "fetchedAt": "2026-12-21T20:21:52+00:00"
+   "fetchedAt": "2026-12-22T18:04:07+00:00"
   },
   "aa-aamaui-org": {
    "status": "ok",
-   "count": 155,
-   "fetchedAt": "2026-12-21T20:21:53+00:00"
+   "count": 156,
+   "fetchedAt": "2026-12-22T18:04:07+00:00"
   },
   "aa-amesaa-org": {
    "status": "ok",
    "count": 81,
-   "fetchedAt": "2026-12-21T20:21:53+00:00"
+   "fetchedAt": "2026-12-22T18:04:07+00:00"
   },
   "aa-aaseiowa-org": {
    "status": "ok",
    "count": 43,
-   "fetchedAt": "2026-12-21T20:21:58+00:00"
+   "fetchedAt": "2026-12-22T18:04:15+00:00"
   },
   "aa-aa-cedarrapids-org": {
    "status": "ok",
    "count": 108,
-   "fetchedAt": "2026-12-21T20:21:58+00:00"
+   "fetchedAt": "2026-12-22T18:04:11+00:00"
   },
   "aa-aaquadcities-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 214,
-   "fetchedAt": "2026-12-21T19:34:07+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:08+00:00"
   },
   "aa-aaiowacity-org": {
    "status": "ok",
    "count": 83,
-   "fetchedAt": "2026-12-21T20:22:01+00:00"
+   "fetchedAt": "2026-12-22T18:04:12+00:00"
   },
   "aa-iadistrict13aa-org": {
    "status": "ok",
    "count": 83,
-   "fetchedAt": "2026-12-21T20:21:59+00:00"
+   "fetchedAt": "2026-12-22T18:04:09+00:00"
   },
   "aa-area21district10aa-org": {
    "status": "ok",
    "count": 83,
-   "fetchedAt": "2026-12-21T20:22:00+00:00"
+   "fetchedAt": "2026-12-22T18:04:09+00:00"
   },
   "aa-southernillinoisaa-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 43,
-   "fetchedAt": "2026-12-21T19:34:09+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:10+00:00"
   },
   "aa-aaci11-org": {
    "status": "ok",
    "count": 48,
-   "fetchedAt": "2026-12-21T20:22:01+00:00"
+   "fetchedAt": "2026-12-22T18:04:10+00:00"
   },
   "aa-aa-nia-dist42-com": {
    "status": "ok",
    "count": 83,
-   "fetchedAt": "2026-12-21T20:22:03+00:00"
+   "fetchedAt": "2026-12-22T18:04:10+00:00"
   },
   "aa-dupage41aa-org": {
    "status": "ok",
    "count": 131,
-   "fetchedAt": "2026-12-21T20:22:02+00:00"
+   "fetchedAt": "2026-12-22T18:04:10+00:00"
   },
   "aa-aadistrict51-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 196,
-   "fetchedAt": "2026-12-21T19:34:11+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:11+00:00"
   },
   "aa-district10nia-org": {
    "status": "ok",
    "count": 163,
-   "fetchedAt": "2026-12-21T20:22:06+00:00"
+   "fetchedAt": "2026-12-22T18:04:15+00:00"
   },
   "aa-aad20-org": {
    "status": "ok",
    "count": 27,
-   "fetchedAt": "2026-12-21T20:22:03+00:00"
+   "fetchedAt": "2026-12-22T18:04:12+00:00"
   },
   "aa-district7aa-com": {
    "status": "ok",
    "count": 16,
-   "fetchedAt": "2026-12-21T20:22:04+00:00"
+   "fetchedAt": "2026-12-22T18:04:13+00:00"
   },
   "aa-aa-nia-dist43-org": {
    "status": "ok",
    "count": 97,
-   "fetchedAt": "2026-12-21T20:22:05+00:00"
+   "fetchedAt": "2026-12-22T18:04:12+00:00"
   },
   "aa-aad5-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 27,
-   "fetchedAt": "2026-12-21T19:34:12+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:14+00:00"
   },
   "aa-aaspringfield-org": {
    "status": "ok",
    "count": 130,
-   "fetchedAt": "2026-12-21T20:22:10+00:00"
+   "fetchedAt": "2026-12-22T18:04:17+00:00"
   },
   "aa-southwesternindianaaa-org": {
    "status": "ok",
    "count": 136,
-   "fetchedAt": "2026-12-21T20:22:06+00:00"
+   "fetchedAt": "2026-12-22T18:04:16+00:00"
   },
   "aa-indyaa-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 463,
-   "fetchedAt": "2026-12-21T19:34:12+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:14+00:00"
   },
   "aa-aa-ksdist23-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 73,
-   "fetchedAt": "2026-12-21T19:34:12+00:00",
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "fetchedAt": "2026-12-22T18:04:15+00:00"
   },
   "aa-aatopeka-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 97,
-   "fetchedAt": "2026-12-21T19:34:13+00:00",
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "fetchedAt": "2026-12-22T18:04:15+00:00"
   },
   "aa-bowlinggreenaa-org": {
    "status": "ok",
    "count": 68,
-   "fetchedAt": "2026-12-21T20:22:09+00:00"
+   "fetchedAt": "2026-12-22T18:04:15+00:00"
   },
   "aa-bluegrassintergroup-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 413,
-   "fetchedAt": "2026-12-21T19:34:14+00:00",
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "fetchedAt": "2026-12-22T18:04:16+00:00"
   },
   "aa-loukyaa-org": {
    "status": "ok",
    "count": 545,
-   "fetchedAt": "2026-12-21T20:22:11+00:00"
+   "fetchedAt": "2026-12-22T18:04:15+00:00"
   },
   "aa-wkintergroup-org": {
    "status": "ok",
    "count": 138,
-   "fetchedAt": "2026-12-21T20:22:11+00:00"
+   "fetchedAt": "2026-12-22T18:04:16+00:00"
   },
   "aa-aa-acadiana-org": {
    "status": "ok",
    "count": 176,
-   "fetchedAt": "2026-12-21T20:22:16+00:00"
+   "fetchedAt": "2026-12-22T18:04:16+00:00"
   },
   "aa-aa-swla-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 57,
-   "fetchedAt": "2026-12-21T19:34:14+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:16+00:00"
   },
   "aa-capecodaa-net": {
    "status": "ok",
    "count": 350,
-   "fetchedAt": "2026-12-21T20:22:13+00:00"
+   "fetchedAt": "2026-12-22T18:04:17+00:00"
   },
   "aa-westcentralaa-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 143,
-   "fetchedAt": "2026-12-21T19:34:15+00:00",
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "fetchedAt": "2026-12-22T18:04:17+00:00"
   },
   "aa-hagerstownaa-org": {
    "status": "ok",
    "count": 63,
-   "fetchedAt": "2026-12-21T20:22:13+00:00"
+   "fetchedAt": "2026-12-22T18:04:17+00:00"
   },
   "aa-ocaa-org": {
    "status": "ok",
    "count": 31,
-   "fetchedAt": "2026-12-21T20:22:14+00:00"
+   "fetchedAt": "2026-12-22T18:04:17+00:00"
   },
   "aa-downeastintergroup-org": {
    "status": "ok",
    "count": 188,
-   "fetchedAt": "2026-12-21T20:22:17+00:00"
+   "fetchedAt": "2026-12-22T18:04:19+00:00"
   },
   "aa-district28aa-com": {
    "status": "ok",
    "count": 38,
-   "fetchedAt": "2026-12-21T20:22:18+00:00"
+   "fetchedAt": "2026-12-22T18:04:18+00:00"
   },
   "aa-baycountyaa-org": {
    "status": "ok",
    "count": 55,
-   "fetchedAt": "2026-12-21T20:22:27+00:00"
+   "fetchedAt": "2026-12-22T18:04:22+00:00"
   },
   "aa-aadistrict15mi-com": {
    "status": "ok",
    "count": 26,
-   "fetchedAt": "2026-12-21T20:22:19+00:00"
+   "fetchedAt": "2026-12-22T18:04:24+00:00"
   },
   "aa-aaferndale-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 1526,
-   "fetchedAt": "2026-12-21T19:34:17+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:18+00:00"
   },
   "aa-geneseecountyaa-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 195,
-   "fetchedAt": "2026-12-21T19:34:17+00:00",
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "fetchedAt": "2026-12-22T18:04:18+00:00"
   },
   "aa-grandrapidsaa-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 702,
-   "fetchedAt": "2026-12-21T19:34:18+00:00",
-   "error": "HTTP 429"
+   "fetchedAt": "2026-12-22T18:04:19+00:00"
   },
   "aa-wmd3aa-org": {
    "status": "ok",
    "count": 112,
-   "fetchedAt": "2026-12-21T20:22:22+00:00"
+   "fetchedAt": "2026-12-22T18:04:19+00:00"
   },
   "aa-aalansingmi-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 326,
-   "fetchedAt": "2026-12-21T19:34:18+00:00",
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "fetchedAt": "2026-12-22T18:04:19+00:00"
   },
   "aa-gratiotisabellacounty-aa-com": {
    "status": "ok",
    "count": 48,
-   "fetchedAt": "2026-12-21T20:22:22+00:00"
+   "fetchedAt": "2026-12-22T18:04:19+00:00"
   },
   "aa-aaminneapolis-org": {
    "status": "ok",
    "count": 972,
-   "fetchedAt": "2026-12-21T20:22:24+00:00"
+   "fetchedAt": "2026-12-22T18:04:20+00:00"
   },
   "aa-aasaintcloud-org": {
    "status": "ok",
-   "count": 1058,
-   "fetchedAt": "2026-12-21T20:22:30+00:00"
+   "count": 1059,
+   "fetchedAt": "2026-12-22T18:04:20+00:00"
   },
   "aa-aacomm-org": {
    "status": "ok",
    "count": 200,
-   "fetchedAt": "2026-12-21T20:22:27+00:00"
+   "fetchedAt": "2026-12-22T18:04:20+00:00"
   },
   "aa-kc-aa-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 1381,
-   "fetchedAt": "2026-12-21T19:34:19+00:00",
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "fetchedAt": "2026-12-22T18:04:20+00:00"
   },
   "aa-tricountyaa-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 135,
-   "fetchedAt": "2026-12-21T19:34:21+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:21+00:00"
   },
   "aa-aastl-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 984,
-   "fetchedAt": "2026-12-21T19:34:19+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:21+00:00"
   },
   "aa-moorecountyaa-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 79,
-   "fetchedAt": "2026-12-21T19:34:20+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:21+00:00"
   },
   "aa-booneaa-org": {
-   "status": "ok",
+   "status": "previous",
    "count": 70,
-   "fetchedAt": "2026-12-21T20:22:30+00:00"
+   "fetchedAt": "2026-12-21T20:22:30+00:00",
+   "error": "<urlopen error timed out>"
   },
   "aa-ncdistrict11-org": {
    "status": "ok",
    "count": 69,
-   "fetchedAt": "2026-12-21T20:22:30+00:00"
+   "fetchedAt": "2026-12-22T18:04:21+00:00"
   },
   "aa-aanc33-org": {
    "status": "ok",
    "count": 130,
-   "fetchedAt": "2026-12-21T20:22:31+00:00"
+   "fetchedAt": "2026-12-22T18:04:22+00:00"
   },
   "aa-aajacksonvillenc-org": {
    "status": "ok",
    "count": 80,
-   "fetchedAt": "2026-12-21T20:22:31+00:00"
+   "fetchedAt": "2026-12-22T18:04:21+00:00"
   },
   "aa-aaobx-com": {
    "status": "ok",
    "count": 62,
-   "fetchedAt": "2026-12-21T20:22:34+00:00"
+   "fetchedAt": "2026-12-22T18:04:25+00:00"
   },
   "aa-raleighaa-com": {
-   "status": "previous",
+   "status": "ok",
    "count": 379,
-   "fetchedAt": "2026-12-21T19:34:21+00:00",
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "fetchedAt": "2026-12-22T18:04:22+00:00"
   },
   "aa-aa91nc-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 44,
-   "fetchedAt": "2026-12-21T19:34:22+00:00",
-   "error": "HTTP 429"
+   "fetchedAt": "2026-12-22T18:04:23+00:00"
   },
   "aa-nwpi-net": {
-   "status": "previous",
+   "status": "ok",
    "count": 152,
-   "fetchedAt": "2026-12-21T19:34:22+00:00",
-   "error": "<urlopen error [Errno 101] Network is unreachable>"
+   "fetchedAt": "2026-12-22T18:04:23+00:00"
   },
   "aa-omahaaa-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 639,
-   "fetchedAt": "2026-12-21T19:34:24+00:00",
-   "error": "HTTP 503"
+   "fetchedAt": "2026-12-22T18:04:24+00:00"
   },
   "aa-capeatlanticaa-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 396,
-   "fetchedAt": "2026-12-21T19:34:25+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:26+00:00"
   },
   "aa-santafeaa-org": {
    "status": "ok",
    "count": 111,
-   "fetchedAt": "2026-12-21T20:22:43+00:00"
+   "fetchedAt": "2026-12-22T18:04:26+00:00"
   },
   "aa-lvcentraloffice-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 1160,
-   "fetchedAt": "2026-12-21T19:34:25+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:25+00:00"
   },
   "aa-aaalbanyny-org": {
    "status": "ok",
    "count": 1136,
-   "fetchedAt": "2026-12-21T20:22:46+00:00"
+   "fetchedAt": "2026-12-22T18:04:26+00:00"
   },
   "aa-queensaa-org": {
    "status": "ok",
    "count": 332,
-   "fetchedAt": "2026-12-21T20:22:47+00:00"
+   "fetchedAt": "2026-12-22T18:04:26+00:00"
   },
   "aa-livingstonareaintergroup-org": {
    "status": "ok",
    "count": 43,
-   "fetchedAt": "2026-12-21T20:22:48+00:00"
+   "fetchedAt": "2026-12-22T18:04:26+00:00"
   },
   "aa-orangenyaa-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 160,
-   "fetchedAt": "2026-12-21T19:34:27+00:00",
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "fetchedAt": "2026-12-22T18:04:27+00:00"
   },
   "aa-aaithaca-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 64,
-   "fetchedAt": "2026-12-21T19:34:26+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:27+00:00"
   },
   "aa-nyintergroup-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 2846,
-   "fetchedAt": "2026-12-21T19:34:27+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:29+00:00"
   },
   "aa-niagarafallsnyaameetings-com": {
    "status": "ok",
    "count": 30,
-   "fetchedAt": "2026-12-21T20:22:50+00:00"
+   "fetchedAt": "2026-12-22T18:04:27+00:00"
   },
   "aa-district0660-org": {
    "status": "ok",
    "count": 19,
-   "fetchedAt": "2026-12-21T20:22:50+00:00"
+   "fetchedAt": "2026-12-22T18:04:28+00:00"
   },
   "aa-aa-stlawrenceny-org": {
    "status": "previous",
@@ -1128,154 +1055,142 @@
   "aa-suffolkny-aa-org": {
    "status": "ok",
    "count": 886,
-   "fetchedAt": "2026-12-21T20:22:53+00:00"
+   "fetchedAt": "2026-12-22T18:04:29+00:00"
   },
   "aa-aasyracuse-org": {
    "status": "ok",
-   "count": 412,
-   "fetchedAt": "2026-12-21T20:22:53+00:00"
+   "count": 410,
+   "fetchedAt": "2026-12-22T18:04:28+00:00"
   },
   "aa-aajci-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 49,
-   "fetchedAt": "2026-12-21T19:34:28+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:29+00:00"
   },
   "aa-nassauintergroup-org": {
    "status": "ok",
    "count": 672,
-   "fetchedAt": "2026-12-21T20:22:56+00:00"
+   "fetchedAt": "2026-12-22T18:04:30+00:00"
   },
   "aa-aaigo-net": {
-   "status": "previous",
+   "status": "ok",
    "count": 62,
-   "fetchedAt": "2026-12-21T19:34:31+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:30+00:00"
   },
   "aa-aacincinnati-org": {
    "status": "ok",
-   "count": 696,
-   "fetchedAt": "2026-12-21T20:22:57+00:00"
+   "count": 690,
+   "fetchedAt": "2026-12-22T18:04:30+00:00"
   },
   "aa-aacentralohio-org": {
-   "status": "previous",
-   "count": 845,
-   "fetchedAt": "2026-12-21T19:34:30+00:00",
-   "error": "<urlopen error [Errno 101] Network is unreachable>"
+   "status": "ok",
+   "count": 844,
+   "fetchedAt": "2026-12-22T18:04:29+00:00"
   },
   "aa-aadaytononline-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 401,
-   "fetchedAt": "2026-12-21T19:34:30+00:00",
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "fetchedAt": "2026-12-22T18:04:30+00:00"
   },
   "aa-lancasterareaintergroup-org": {
    "status": "ok",
    "count": 50,
-   "fetchedAt": "2026-12-21T20:23:12+00:00"
+   "fetchedAt": "2026-12-22T18:04:30+00:00"
   },
   "aa-mansfieldaa-org": {
    "status": "ok",
    "count": 46,
-   "fetchedAt": "2026-12-21T20:23:13+00:00"
+   "fetchedAt": "2026-12-22T18:04:30+00:00"
   },
   "aa-aayaig-org": {
    "status": "ok",
    "count": 218,
-   "fetchedAt": "2026-12-21T20:23:13+00:00"
+   "fetchedAt": "2026-12-22T18:04:31+00:00"
   },
   "aa-okcintergroup-org": {
-   "status": "previous",
-   "count": 1001,
-   "fetchedAt": "2026-12-21T19:34:31+00:00",
-   "error": "HTTP 403"
+   "status": "ok",
+   "count": 992,
+   "fetchedAt": "2026-12-22T18:04:31+00:00"
   },
   "aa-aaneok-org": {
    "status": "ok",
    "count": 533,
-   "fetchedAt": "2026-12-21T20:23:15+00:00"
+   "fetchedAt": "2026-12-22T18:04:31+00:00"
   },
   "aa-aaoregon-district21-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 116,
-   "fetchedAt": "2026-12-21T19:34:32+00:00",
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "fetchedAt": "2026-12-22T18:04:31+00:00"
   },
   "aa-grantspassaa-com": {
-   "status": "previous",
+   "status": "ok",
    "count": 71,
-   "fetchedAt": "2026-12-21T19:34:31+00:00",
-   "error": "HTTP 429"
+   "fetchedAt": "2026-12-22T18:04:31+00:00"
   },
   "aa-klciaa-org": {
    "status": "ok",
    "count": 51,
-   "fetchedAt": "2026-12-21T20:23:16+00:00"
+   "fetchedAt": "2026-12-22T18:04:31+00:00"
   },
   "aa-jccoaa-org": {
    "status": "ok",
    "count": 115,
-   "fetchedAt": "2026-12-21T20:23:16+00:00"
+   "fetchedAt": "2026-12-22T18:04:31+00:00"
   },
   "aa-westsidecentraloffice-com": {
-   "status": "previous",
-   "count": 412,
-   "fetchedAt": "2026-12-21T19:34:32+00:00",
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "status": "ok",
+   "count": 411,
+   "fetchedAt": "2026-12-22T18:04:31+00:00"
   },
   "aa-coigaa-org": {
    "status": "ok",
    "count": 175,
-   "fetchedAt": "2026-12-21T20:23:17+00:00"
+   "fetchedAt": "2026-12-22T18:04:32+00:00"
   },
   "aa-roseburgaa-org": {
    "status": "ok",
    "count": 50,
-   "fetchedAt": "2026-12-21T20:23:17+00:00"
+   "fetchedAt": "2026-12-22T18:04:32+00:00"
   },
   "aa-d35pa-aa-org": {
    "status": "ok",
    "count": 97,
-   "fetchedAt": "2026-12-21T20:23:18+00:00"
+   "fetchedAt": "2026-12-22T18:04:33+00:00"
   },
   "aa-aaharrisburg-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 187,
-   "fetchedAt": "2026-12-21T19:34:33+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:32+00:00"
   },
   "aa-lancasteraa-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 143,
-   "fetchedAt": "2026-12-21T19:34:33+00:00",
-   "error": "Expecting value: line 1 column 1 (char 0)"
+   "fetchedAt": "2026-12-22T18:04:32+00:00"
   },
   "aa-readingberksintergroup-org": {
    "status": "ok",
    "count": 138,
-   "fetchedAt": "2026-12-21T20:23:19+00:00"
+   "fetchedAt": "2026-12-22T18:04:33+00:00"
   },
   "aa-district43-com": {
-   "status": "previous",
+   "status": "ok",
    "count": 60,
-   "fetchedAt": "2026-12-21T19:34:35+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:34+00:00"
   },
   "aa-poconointergroupaa-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 99,
-   "fetchedAt": "2026-12-21T19:34:34+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:33+00:00"
   },
   "aa-district48aa-org": {
    "status": "ok",
    "count": 50,
-   "fetchedAt": "2026-12-21T20:23:23+00:00"
+   "fetchedAt": "2026-12-22T18:04:34+00:00"
   },
   "aa-rhodeisland-aa-org": {
    "status": "ok",
    "count": 716,
-   "fetchedAt": "2026-12-21T20:23:20+00:00"
+   "fetchedAt": "2026-12-22T18:04:34+00:00"
   },
   "aa-upstateintergroup-org": {
    "status": "previous",
@@ -1286,167 +1201,157 @@
   "aa-tcio-org": {
    "status": "ok",
    "count": 293,
-   "fetchedAt": "2026-12-21T20:23:22+00:00"
+   "fetchedAt": "2026-12-22T18:04:34+00:00"
   },
   "aa-chattanooga-aa-com": {
-   "status": "previous",
+   "status": "ok",
    "count": 290,
-   "fetchedAt": "2026-12-21T19:34:36+00:00",
-   "error": "<urlopen error [Errno 101] Network is unreachable>"
+   "fetchedAt": "2026-12-22T18:04:34+00:00"
   },
   "aa-aawesttn-org": {
    "status": "ok",
    "count": 120,
-   "fetchedAt": "2026-12-21T20:23:23+00:00"
+   "fetchedAt": "2026-12-22T18:04:34+00:00"
   },
   "aa-etiaa-org": {
    "status": "ok",
    "count": 472,
-   "fetchedAt": "2026-12-21T20:23:25+00:00"
+   "fetchedAt": "2026-12-22T18:04:37+00:00"
   },
   "aa-memphis-aa-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 389,
-   "fetchedAt": "2026-12-21T18:46:40+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:35+00:00"
   },
   "aa-aanashville-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 1020,
-   "fetchedAt": "2026-12-21T19:34:37+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:35+00:00"
   },
   "aa-cbiaa-org": {
    "status": "ok",
    "count": 263,
-   "fetchedAt": "2026-12-21T20:23:27+00:00"
+   "fetchedAt": "2026-12-22T18:04:35+00:00"
   },
   "aa-alcoholicosanonimosdallas-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 523,
-   "fetchedAt": "2026-12-21T19:34:37+00:00",
-   "error": "<urlopen error [Errno 101] Network is unreachable>"
+   "fetchedAt": "2026-12-22T18:04:35+00:00"
   },
   "aa-aahouston-org": {
    "status": "ok",
    "count": 1925,
-   "fetchedAt": "2026-12-21T20:23:53+00:00"
+   "fetchedAt": "2026-12-22T18:04:39+00:00"
   },
   "aa-aargvdist10-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 49,
-   "fetchedAt": "2026-12-21T19:34:38+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:36+00:00"
   },
   "aa-aasanantonio-org": {
    "status": "ok",
    "count": 1081,
-   "fetchedAt": "2026-12-21T20:23:54+00:00"
+   "fetchedAt": "2026-12-22T18:04:36+00:00"
   },
   "aa-tyleraa-org": {
    "status": "ok",
    "count": 491,
-   "fetchedAt": "2026-12-21T20:24:01+00:00"
+   "fetchedAt": "2026-12-22T18:04:37+00:00"
   },
   "aa-cachevalleyaa-org": {
    "status": "ok",
    "count": 33,
-   "fetchedAt": "2026-12-21T20:24:01+00:00"
+   "fetchedAt": "2026-12-22T18:04:37+00:00"
   },
   "aa-dixieaaoffice-com": {
    "status": "ok",
    "count": 113,
-   "fetchedAt": "2026-12-21T20:24:04+00:00"
+   "fetchedAt": "2026-12-22T18:04:39+00:00"
   },
   "aa-aaheartofva-org": {
    "status": "ok",
    "count": 132,
-   "fetchedAt": "2026-12-21T20:24:04+00:00"
+   "fetchedAt": "2026-12-22T18:04:38+00:00"
   },
   "aa-aarichmond-org": {
    "status": "ok",
    "count": 371,
-   "fetchedAt": "2026-12-21T20:24:04+00:00"
+   "fetchedAt": "2026-12-22T18:04:38+00:00"
   },
   "aa-aaroanoke-org": {
    "status": "ok",
    "count": 90,
-   "fetchedAt": "2026-12-21T20:24:05+00:00"
+   "fetchedAt": "2026-12-22T18:04:38+00:00"
   },
   "aa-tidewaterintergroup-org": {
    "status": "ok",
-   "count": 354,
-   "fetchedAt": "2026-12-21T20:24:06+00:00"
+   "count": 356,
+   "fetchedAt": "2026-12-22T18:04:39+00:00"
   },
   "aa-eastsideaa-org": {
    "status": "ok",
    "count": 437,
-   "fetchedAt": "2026-12-21T20:24:05+00:00"
+   "fetchedAt": "2026-12-22T18:04:39+00:00"
   },
   "aa-whatcomaa-org": {
    "status": "ok",
    "count": 156,
-   "fetchedAt": "2026-12-21T20:24:06+00:00"
+   "fetchedAt": "2026-12-22T18:04:39+00:00"
   },
   "aa-district22aa-org": {
    "status": "ok",
    "count": 25,
-   "fetchedAt": "2026-12-21T20:24:12+00:00"
+   "fetchedAt": "2026-12-22T18:04:49+00:00"
   },
   "aa-seattleaa-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 1611,
-   "fetchedAt": "2026-12-21T19:34:44+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:40+00:00"
   },
   "aa-aaspokane-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 245,
-   "fetchedAt": "2026-12-21T19:34:43+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:40+00:00"
   },
   "aa-aadistrict8-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 154,
-   "fetchedAt": "2026-12-21T19:34:44+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:40+00:00"
   },
   "aa-district05-org": {
    "status": "ok",
    "count": 118,
-   "fetchedAt": "2026-12-21T20:24:08+00:00"
+   "fetchedAt": "2026-12-22T18:04:41+00:00"
   },
   "aa-doorkewauneeaa-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 24,
-   "fetchedAt": "2026-12-21T19:34:45+00:00",
-   "error": "HTTP 403"
+   "fetchedAt": "2026-12-22T18:04:40+00:00"
   },
   "aa-aamadisonwi-org": {
-   "status": "previous",
+   "status": "ok",
    "count": 521,
-   "fetchedAt": "2026-12-21T19:34:46+00:00",
-   "error": "<urlopen error [Errno 101] Network is unreachable>"
+   "fetchedAt": "2026-12-22T18:04:40+00:00"
   },
   "aa-racinecentraloffice-org": {
    "status": "ok",
    "count": 239,
-   "fetchedAt": "2026-12-21T20:24:13+00:00"
+   "fetchedAt": "2026-12-22T18:04:41+00:00"
   },
   "aa-northwoodsaa-org": {
    "status": "ok",
    "count": 57,
-   "fetchedAt": "2026-12-21T20:24:14+00:00"
+   "fetchedAt": "2026-12-22T18:04:42+00:00"
   },
   "aa-aawidistrict04-org": {
    "status": "ok",
    "count": 29,
-   "fetchedAt": "2026-12-21T20:24:15+00:00"
+   "fetchedAt": "2026-12-22T18:04:41+00:00"
   },
   "aa-wiaadistrict3-org": {
    "status": "ok",
    "count": 12,
-   "fetchedAt": "2026-12-21T20:24:16+00:00"
+   "fetchedAt": "2026-12-22T18:04:42+00:00"
   },
   "aa-eviaa-public": {
    "status": "ok",
@@ -1456,52 +1361,52 @@
   "na-sirna-snake-river": {
    "status": "ok",
    "count": 26,
-   "fetchedAt": "2026-12-21T18:47:56+00:00"
+   "fetchedAt": "2026-12-22T18:05:51+00:00"
   },
   "aa-napa-sheet": {
    "status": "ok",
    "count": 85,
-   "fetchedAt": "2026-12-21T18:47:57+00:00"
+   "fetchedAt": "2026-12-22T18:05:52+00:00"
   },
   "aa-kalamazoo-sheet": {
    "status": "ok",
    "count": 166,
-   "fetchedAt": "2026-12-21T18:47:56+00:00"
+   "fetchedAt": "2026-12-22T18:05:52+00:00"
   },
   "aa-midland-sheet": {
    "status": "ok",
    "count": 25,
-   "fetchedAt": "2026-12-21T18:47:57+00:00"
+   "fetchedAt": "2026-12-22T18:05:52+00:00"
   },
   "aa-binghamton-sheet": {
    "status": "ok",
    "count": 91,
-   "fetchedAt": "2026-12-21T18:47:56+00:00"
+   "fetchedAt": "2026-12-22T18:05:51+00:00"
   },
   "aa-rivercities-sheet": {
    "status": "ok",
    "count": 155,
-   "fetchedAt": "2026-12-21T18:47:56+00:00"
+   "fetchedAt": "2026-12-22T18:05:52+00:00"
   },
   "aa-district24mi-sheet": {
    "status": "ok",
    "count": 38,
-   "fetchedAt": "2026-12-21T18:47:57+00:00"
+   "fetchedAt": "2026-12-22T18:05:52+00:00"
   },
   "aa-district80il-sheet": {
    "status": "ok",
    "count": 79,
-   "fetchedAt": "2026-12-21T18:47:57+00:00"
+   "fetchedAt": "2026-12-22T18:05:52+00:00"
   },
   "aa-neworleans-sheet": {
    "status": "ok",
    "count": 577,
-   "fetchedAt": "2026-12-21T18:47:57+00:00"
+   "fetchedAt": "2026-12-22T18:05:53+00:00"
   },
   "aa-shreveport-sheet": {
    "status": "ok",
    "count": 165,
-   "fetchedAt": "2026-12-21T18:47:57+00:00"
+   "fetchedAt": "2026-12-22T18:05:53+00:00"
   },
   "aa-nnjaa-public": {
    "status": "ok",
@@ -1516,12 +1421,12 @@
   "lifering-meetings": {
    "status": "ok",
    "count": 157,
-   "fetchedAt": "2026-12-21T18:47:57+00:00"
+   "fetchedAt": "2026-12-22T18:05:52+00:00"
   },
   "aa-ladistrict4-org": {
    "status": "ok",
    "count": 105,
-   "fetchedAt": "2026-12-21T18:47:57+00:00"
+   "fetchedAt": "2026-12-22T18:05:53+00:00"
   },
   "aa-aanorthdakota-org-public": {
    "status": "ok",
@@ -1621,12 +1526,12 @@
   "aa-district64-com-public": {
    "status": "ok",
    "count": 42,
-   "fetchedAt": "2026-12-15T08:50:23+00:00"
+   "fetchedAt": "2026-12-22T18:06:01+00:00"
   },
   "aa-aa-district16-org-public": {
    "status": "ok",
    "count": 24,
-   "fetchedAt": "2026-12-15T08:50:15+00:00"
+   "fetchedAt": "2026-12-22T18:05:53+00:00"
   },
   "aa-aa-district18-org-public": {
    "status": "ok",
@@ -1685,8 +1590,8 @@
   },
   "aa-cantonaa-com-public": {
    "status": "ok",
-   "count": 132,
-   "fetchedAt": "2026-12-15T08:50:17+00:00"
+   "count": 133,
+   "fetchedAt": "2026-12-22T18:05:54+00:00"
   },
   "aa-aaoregondistrict8-com-public": {
    "status": "ok",
@@ -1740,14 +1645,14 @@
   },
   "na": {
    "status": "ok",
-   "count": 36025,
-   "fetchedAt": "2026-12-21T20:30:09+00:00",
-   "exportGeneratedAt": "2026-12-21T05:17:35+00:00"
+   "count": 36015,
+   "fetchedAt": "2026-12-22T18:07:34+00:00",
+   "exportGeneratedAt": "2026-12-22T05:17:35+00:00"
   },
   "local": {
    "status": "ok",
    "count": 92,
-   "fetchedAt": "2026-12-21T20:30:10+00:00"
+   "fetchedAt": "2026-12-22T18:07:35+00:00"
   }
  },
  "watched": {
@@ -1767,8 +1672,8 @@
  },
  "events": {
   "status": "ok",
-  "count": 175,
-  "calendars": 95,
+  "count": 268,
+  "calendars": 161,
   "sites": 347
  }
 }
