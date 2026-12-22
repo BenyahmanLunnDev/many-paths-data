@@ -397,8 +397,9 @@ def dedupe(events):
 
 
 def build(sources, blocked, curated, cache, ua, get_json, today=None, now_utc=None, workers=6,
-          more=()):
-    """Returns (events.json content, status)."""
+          more=(), previous=()):
+    """Returns (events.json content, status). previous: the events published last time; a website that
+    doesn't answer today keeps its own from there, as meeting lists do."""
     today = today or dt.date.today()
     now_utc = now_utc or dt.datetime.now(dt.timezone.utc)
     win = window(today)
@@ -417,14 +418,18 @@ def build(sources, blocked, curated, cache, ua, get_json, today=None, now_utc=No
         except Exception:  # noqa: BLE001 - no calendar, or the site is down today
             return host, None
 
-    events, calendars = [], 0
+    events, calendars, silent = [], 0, set()
     with cf.ThreadPoolExecutor(workers) as pool:
         for host, found in pool.map(one, hosts):
             if found is not None:
                 calendars += 1
                 events.extend(found)
+            else:
+                silent.add(host.removeprefix("www."))
+    kept = [dict(e) for e in previous if not e.get("handEntered") and e["id"].split("/")[0] in silent]
     by_hand = {c.get("url") for c in curated if c.get("url")}
-    events = merge(place(dedupe([e for e in events if e["url"] not in by_hand]), cache, ua))
+    fresh = place(dedupe([e for e in events if e["url"] not in by_hand]), cache, ua)
+    events = merge(fresh + [e for e in kept if e.get("url") not in by_hand])
     for c in curated:
         if (c.get("end") or c.get("start") or "") >= first.isoformat():
             events.append(hand_entered(c))
@@ -432,4 +437,5 @@ def build(sources, blocked, curated, cache, ua, get_json, today=None, now_utc=No
     events = [e for e in events if (e.get("endUtc") or e.get("startUtc") or "9") >= now_text]
     events.sort(key=lambda e: (e.get("startUtc") or "", e["title"]))
     doc["events"] = events
-    return doc, {"status": "ok", "count": len(events), "calendars": calendars, "sites": len(hosts)}
+    return doc, {"status": "ok", "count": len(events), "calendars": calendars, "sites": len(hosts),
+                 "kept": len(kept)}

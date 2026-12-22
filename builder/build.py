@@ -506,7 +506,12 @@ def main():
                                 for s in json.loads((ROOT / "sources" / name).read_text(encoding="utf-8"))
                                 if s.get("enabled", True)]
         more_calendars = json.loads((ROOT / "sources/event_calendars.json").read_text(encoding="utf-8"))
-        doc, event_status = events.build(everything, blocked, curated_events, cache, UA, get_json, more=more_calendars,
+        try:
+            last_events = get_json(PAGES + "v1/events.json", timeout=60).get("events", [])
+        except Exception:  # noqa: BLE001 - nothing published yet, or Pages is down
+            last_events = []
+        doc, event_status = events.build(everything, blocked, curated_events, cache, UA, get_json,
+                                         more=more_calendars, previous=last_events,
                                          workers=args.workers)
         doc["generatedAt"] = now()
         (out / "v1/events.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")),

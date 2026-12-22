@@ -206,6 +206,25 @@ class EventsTest(unittest.TestCase):
         self.assertEqual(sorted(e["id"] for e in doc["events"]), ["example.org/8", "mine"])
         self.assertEqual(len(asked), 1)
 
+    def test_a_website_that_does_not_answer_keeps_its_last_events(self):
+        """On Dec 22, 2026 Vermont's site missed one run and its 12 events were gone for the day."""
+        def down(url, timeout):
+            raise OSError("timed out")
+        last = [{"id": "example.org/1", "title": "Christmas Alkathon", "start": "2026-12-24T18:00", "startUtc": "2026-12-25T02:00:00Z",
+                 "endUtc": "2026-12-26T02:00:00Z", "url": "https://www.example.org/event/x/"},
+                {"id": "example.org/2", "title": "Over already", "startUtc": "2026-12-20T02:00:00Z", "endUtc": "2026-12-20T05:00:00Z"},
+                {"id": "asked-not-to.org/1", "title": "Christmas Alkathon", "startUtc": "2026-12-25T02:00:00Z"},
+                {"id": "mine", "title": "Entered by hand, since removed", "startUtc": "2026-12-25T02:00:00Z", "handEntered": True}]
+        def run(get, **kw):
+            return events.build([SOURCE], {"asked-not-to.org"}, [], {"1 main st|example|ca|95814": [2, 2]}, "ua", get,
+                                today=dt.date(2026, 12, 22), now_utc=dt.datetime(2026, 12, 22, tzinfo=dt.timezone.utc),
+                                workers=1, previous=last, **kw)
+        doc, status = run(down)
+        self.assertEqual([e["id"] for e in doc["events"]], ["example.org/1"])
+        self.assertEqual(status["kept"], 2)
+        doc, status = run(lambda url, timeout: {"events": [], "total_pages": 1})  # it answered: that one was taken down
+        self.assertEqual(doc["events"], [])
+
     def test_the_hand_entered_events_are_complete(self):
         import json
         root = Path(__file__).resolve().parent.parent
