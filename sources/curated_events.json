@@ -1,1 +1,61 @@
-[]
+[
+ {
+  "id": "lane-county-na-no-addict-alone-2026-12-24",
+  "title": "No Addict Alone: Christmas Eve",
+  "start": "2026-12-24T18:00",
+  "end": "2026-12-24T22:00",
+  "timezone": "America/Los_Angeles",
+  "place": "Eugene Garden Club",
+  "address": "1645 High St, Eugene, OR 97401",
+  "latitude": 44.041663,
+  "longitude": -123.087777,
+  "about": "Good food and great company with fellow addicts. Entry is free. Feel free to bring food to share. Also Christmas Day, 10 AM to 4 PM.",
+  "url": "https://www.lanecountyarea-na.org/event/no-addict-alone/",
+  "source": "Lane County Area NA",
+  "fellowship": "NA"
+ },
+ {
+  "id": "lane-county-na-no-addict-alone-2026-12-25",
+  "title": "No Addict Alone: Christmas Day",
+  "start": "2026-12-25T10:00",
+  "end": "2026-12-25T16:00",
+  "timezone": "America/Los_Angeles",
+  "place": "Eugene Garden Club",
+  "address": "1645 High St, Eugene, OR 97401",
+  "latitude": 44.041663,
+  "longitude": -123.087777,
+  "about": "Good food and great company with fellow addicts. Entry is free. Feel free to bring food to share.",
+  "url": "https://www.lanecountyarea-na.org/event/no-addict-alone-2/",
+  "source": "Lane County Area NA",
+  "fellowship": "NA"
+ },
+ {
+  "id": "jesco-christmas-dinner-2026-12-25",
+  "title": "JESCO Christmas Day Dinner",
+  "start": "2026-12-25T15:00",
+  "end": "2026-12-25T17:00",
+  "timezone": "America/Los_Angeles",
+  "place": "JESCO Club",
+  "address": "340 Blair Blvd, Eugene, OR 97402",
+  "latitude": 44.056251,
+  "longitude": -123.110096,
+  "about": "Dinner 3 to 5 PM. You're welcome to bring a side dish or dessert. Marathon meetings throughout the day; their times aren't posted.",
+  "url": "https://jescoclub.org/2026/12/09/christmas-day-dinner/",
+  "source": "JESCO Club"
+ },
+ {
+  "id": "lane-county-na-new-years-eve-dance-2026-12-31",
+  "title": "Camp Recovery New Year's Eve Dance",
+  "start": "2026-12-31T20:00",
+  "end": "2026-12-31T20:00",
+  "timezone": "America/Los_Angeles",
+  "place": "Garden Way Church",
+  "address": "231 N Garden Way, Eugene, OR 97401",
+  "latitude": 44.065413,
+  "longitude": -123.050695,
+  "about": "Meeting at 8 PM, dance to follow. $10 suggested donation.",
+  "url": "https://www.lanecountyarea-na.org/event/new-years-eve-dance/",
+  "source": "Lane County Area NA",
+  "fellowship": "NA"
+ }
+]

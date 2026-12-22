@@ -1,0 +1,20 @@
+[
+ {
+  "host": "www.lanecountyarea-na.org",
+  "id": "lane-county-na",
+  "name": "Lane County Area NA",
+  "fellowship": "NA",
+  "area": "Lane County, OR",
+  "centerLat": 44.05,
+  "centerLng": -123.09,
+  "radiusMiles": 50
+ },
+ {
+  "host": "www.aasfmarin.org",
+  "list": "aa-aasfmarin-org"
+ },
+ {
+  "host": "www.aasanjose.org",
+  "list": "aa-aasanjose-org"
+ }
+]

@@ -505,7 +505,8 @@ def main():
         everything = sources + [s for name in ("extra_sources.json", "copy_sources.json")
                                 for s in json.loads((ROOT / "sources" / name).read_text(encoding="utf-8"))
                                 if s.get("enabled", True)]
-        doc, event_status = events.build(everything, blocked, curated_events, cache, UA, get_json,
+        more_calendars = json.loads((ROOT / "sources/event_calendars.json").read_text(encoding="utf-8"))
+        doc, event_status = events.build(everything, blocked, curated_events, cache, UA, get_json, more=more_calendars,
                                          workers=args.workers)
         doc["generatedAt"] = now()
         (out / "v1/events.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")),

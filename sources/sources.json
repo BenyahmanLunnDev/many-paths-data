@@ -355,6 +355,19 @@
     "askedNotToList": "2026-12-06"
   },
   {
+    "id": "link-aa-dallas",
+    "name": "Dallas Intergroup Association (AA)",
+    "fellowship": "AA",
+    "kind": "LINK",
+    "website": "https://www.aadallas.org/meetings/",
+    "area": "Dallas, TX",
+    "centerLat": 32.92,
+    "centerLng": -96.84,
+    "radiusMiles": 50,
+    "note": "Dallas Intergroup Association declined to take part in Many Paths; its meetings are on its own website.",
+    "askedNotToList": "2026-12-21"
+  },
+  {
     "id": "aa-wyomingaa-org",
     "name": "AA Area 76: Wyoming",
     "fellowship": "AA",

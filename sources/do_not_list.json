@@ -29,5 +29,13 @@
     "emptyFeeds": [
       "aa-aa-marquettecounty-org-public"
     ]
+  },
+  {
+    "domain": "aadallas.org",
+    "since": "2026-12-21",
+    "why": "Asked about its meeting feed (share it, leave its weekly copy, or be taken off), Dallas Intergroup Association (AA) said it declines.",
+    "emptyFeeds": [
+      "aa-aadallas-org-public"
+    ]
   }
 ]

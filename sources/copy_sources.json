@@ -756,27 +756,6 @@
   "decision": "Turned on 2026-10-20 by the project owner for restricted AA lists with a readable public page, as with EVI: copied weekly, dated, linked; replaced by the group's feed if it shares a key, removed if it asks."
  },
  {
-  "id": "aa-aadallas-org-public",
-  "name": "Dallas Intergroup Association",
-  "fellowship": "AA",
-  "kind": "TSML",
-  "url": "https://benyahmanlunndev.github.io/many-paths-data/v1/feeds/aa-aadallas-org-public.json",
-  "website": "https://www.aadallas.org/meetings/",
-  "area": "Dallas, TX",
-  "centerLat": 32.92,
-  "centerLng": -96.84,
-  "radiusMiles": 50,
-  "copyOf": "aa-aadallas-org",
-  "type": "tsml_page",
-  "page": "https://www.aadallas.org/meetings/?tsml-day=any",
-  "state": "TX",
-  "details": "online",
-  "refreshDays": 7,
-  "weekday": 6,
-  "enabled": true,
-  "decision": "Turned on 2026-10-20 by the project owner for restricted AA lists with a readable public page, as with EVI: copied weekly, dated, linked; replaced by the group's feed if it shares a key, removed if it asks."
- },
- {
   "id": "aa-centexintergroup-com-public",
   "name": "Central Texas Intergroup",
   "fellowship": "AA",
