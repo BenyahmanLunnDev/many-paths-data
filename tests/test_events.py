@@ -145,6 +145,7 @@ class EventsTest(unittest.TestCase):
             about = events.plain(text)
             self.assertNotIn(gone, about)
             self.assertIn(kept, about)
+        self.assertNotIn("Pat", events.plain("Potluck Dinner: 6 PM Questions Pat Flyer"))
         self.assertIn("call the club", events.plain("Please call the club first"))
 
     def test_a_flyers_file_name_is_not_a_description(self):
@@ -224,6 +225,14 @@ class EventsTest(unittest.TestCase):
         self.assertEqual(status["kept"], 2)
         doc, status = run(lambda url, timeout: {"events": [], "total_pages": 1})  # it answered: that one was taken down
         self.assertEqual(doc["events"], [])
+
+    def test_the_backup_events_are_only_from_lists_still_shown(self):
+        import json
+        root = Path(__file__).resolve().parent.parent / "sources"
+        blocked = {d["domain"] for d in json.loads((root / "do_not_list.json").read_text(encoding="utf-8"))}
+        for e in json.loads((root / "events_backup.json").read_text(encoding="utf-8")):
+            self.assertNotIn(e["id"].split("/")[0], blocked)
+            self.assertTrue(e["startUtc"] and e["latitude"] and e["longitude"], e["id"])
 
     def test_the_hand_entered_events_are_complete(self):
         import json

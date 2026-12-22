@@ -510,6 +510,11 @@ def main():
             last_events = get_json(PAGES + "v1/events.json", timeout=60).get("events", [])
         except Exception:  # noqa: BLE001 - nothing published yet, or Pages is down
             last_events = []
+        # Read earlier from a website that then stopped answering before its events were published again;
+        # used only while that website stays silent.
+        have = {e["id"] for e in last_events}
+        last_events += [e for e in json.loads((ROOT / "sources/events_backup.json").read_text(encoding="utf-8"))
+                        if e["id"] not in have]
         doc, event_status = events.build(everything, blocked, curated_events, cache, UA, get_json,
                                          more=more_calendars, previous=last_events,
                                          workers=args.workers)

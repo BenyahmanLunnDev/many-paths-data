@@ -53,7 +53,7 @@ JUNK = re.compile(r"Loading\.\.\.|Taking too long\?|Reload document|Open in new 
 ORGANIZER = re.compile(r"\bOrgani[sz]ers?\b.*?(?=\bVenue\b|$)", re.I | re.S)
 # "Contact: Pat S.", "Contact Hippie Pat with questions or to volunteer": a person's name. The word
 # can be in either case; the name's own words start with capitals.
-CONTACT = re.compile(r"\b(?:[Cc]ontact|CONTACT|[Cc]all|CALL|[Tt]ext|TEXT|[Ee]mail|EMAIL)\b\s*:?\s*"
+CONTACT = re.compile(r"\b(?:[Cc]ontact|CONTACT|[Cc]all|CALL|[Tt]ext|TEXT|[Ee]mail|EMAIL|[Qq]uestions)\b\s*[?:]*\s*"
                      r"(?:[A-Z][\w'’]*\.?(?:\s+|(?=[,.;:!?…–-])|$)){1,3}"
                      r"(?:(?:at|with|for|or|to)\b[^.!?–…]*)?[\s:.,]*")
 # An event's "description" that is only its flyer's file name or a heading: "Flyer", "Dec 2026".
